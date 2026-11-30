@@ -3,9 +3,9 @@ title: Attrition modeling
 bucket: um-hr
 status: in-progress
 visibility: description-only
-repos: []
+repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben settles the decisions in the build plan
+next: Phase 1, the schema on paper (plan lives in the simulator repo)
 ---
 
 # Attrition modeling
@@ -31,7 +31,7 @@ The case study shows:
 ## Data for the parallel
 
 Hand-built simulator: departments, job families, tenure, pay against market, time since promotion, manager
-changes, remote eligibility. Rates and tenure curves tuned to public sources:
+changes. Rates and tenure curves tuned to public sources:
 
 - [OPM Federal Workforce Data](https://data.opm.gov/explore-data/data/data-downloads): record-level monthly
   separations and accessions
@@ -66,9 +66,13 @@ So the two datasets split the work:
 
 ## To resolve
 
-Order of work is in the [build plan](midwestern-state-plan.md).
+Plan and spec live in the simulator repo (private until alpha): [plan](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/plan.md),
+[spec](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/spec.md). Decided 2026-11-29: vendor-standard table names, about 30,000 staff, window
+2018 to 2025 with hires back to 2000, four planted causes (tenure, pay below market, stuck in level, new
+manager), planted unfairness kept, local first with a Databricks version.
 
-- [ ] Simulator spec: drafted 2026-11-29 in [midwestern-state-spec.md](midwestern-state-spec.md); Ben to accept or change the assumptions
+- [x] Simulator spec and build plan (in the simulator repo)
+- [ ] Schema on paper, from the vendor's public documentation; Ben marks it up
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
-- [ ] Build the simulator and the model in Databricks Free Edition
+- [ ] Build the simulator, pipeline and models locally, then the Databricks version
 - [ ] Write the case study

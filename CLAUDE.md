@@ -15,6 +15,9 @@ This repo describes Ben Koester's work for a public audience. Anything written h
 - Public parallels use data generated from Ben's own assumptions or from public sources. Never fit a
   synthesizer (CTGAN, SDV or similar) to U-M records; that output is still derived from U-M data.
 - Parallel code is written fresh, on personal equipment and time.
+- The Midwestern State parallel may use vendor-delivered Oracle PeopleSoft HCM table and field names, taken
+  from Oracle's public documentation (Ben, 2026-11-29). Structure only: no U-M custom fields, local code
+  values or warehouse names, and no numbers recalled from U-M queries.
 
 ## Writing paper summaries (papers/)
 
