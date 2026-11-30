@@ -1,11 +1,11 @@
 ---
 title: Attrition modeling
 bucket: um-hr
-status: todo
+status: in-progress
 visibility: description-only
 repos: []
 papers: []
-next: Write the Midwestern State simulator spec
+next: Ben reviews the simulator spec; then build the simulator
 ---
 
 # Attrition modeling
@@ -36,6 +36,7 @@ changes, remote eligibility. Rates and tenure curves tuned to public sources:
 - [OPM Federal Workforce Data](https://data.opm.gov/explore-data/data/data-downloads): record-level monthly
   separations and accessions
 - BLS JOLTS quit rates by industry
+- CUPA-HR higher-ed turnover surveys (voluntary, involuntary and retirement rates by staff category)
 
 Builds on [SSU](../past/synthetic-transcripts.md), the earlier synthetic-transcript generator.
 
@@ -65,7 +66,7 @@ So the two datasets split the work:
 
 ## To resolve
 
-- [ ] Simulator spec: org structure, variables, true causal drivers
+- [ ] Simulator spec: drafted 2026-11-29 in [midwestern-state-spec.md](midwestern-state-spec.md); Ben to accept or change the assumptions
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Build the simulator and the model in Databricks Free Edition
 - [ ] Write the case study
