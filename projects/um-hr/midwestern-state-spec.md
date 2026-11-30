@@ -6,13 +6,14 @@ publish: false
 visibility: description-only
 repos: []
 papers: []
-next: Ben accepts or changes the assumptions; then build the simulator
+next: Ben accepts or changes the assumptions (decisions listed in the build plan)
 ---
 
 # Midwestern State simulator spec
 
 Draft, 2026-11-29. A fictional university workforce with planted causes of leaving, so an attrition model can be
-scored against a known truth. Every number here is a proposal for Ben to accept or change.
+scored against a known truth. Every number here is a proposal for Ben to accept or change. The order of work
+is in the [build plan](midwestern-state-plan.md).
 
 Ground rules (from this repo's CLAUDE.md): assumptions come from Ben's own judgment or public sources, never
 from U-M records or U-M figures; nothing is tuned to match U-M; code is written fresh on personal equipment and
