@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Simulator phase 3a, people and the monthly clock (setup tables are built)
+next: Simulator phase 3b, the planted causes, promotions, managers and pay (people and the clock are built)
 ---
 
 # Attrition modeling
@@ -77,7 +77,9 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 
 - [x] Simulator spec and build plan (in the simulator repo)
 - [x] Schema signed off for now (2026-11-29); schema file and setup-table generators written
-- [ ] Simulator: people, the monthly clock, causes, mess
+- [x] Simulator: people and the monthly clock (2026-11-30)
+- [ ] Simulator: planted causes, promotions, managers, pay, the COVID calendar
+- [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Pipeline in PySpark (decided) and models, locally, then the Databricks version
 - [ ] Write the case study

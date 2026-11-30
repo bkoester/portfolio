@@ -49,7 +49,7 @@ board below, and later the website, can be generated from it.
 | Live | [Car search](projects/live/car-search.md) | todo | Make public; write the case study |
 | Live | [College scraper](projects/live/college-scraper.md) | shelved | Not worth a case study (2026-11-29) |
 | U-M HR | [HR chatbot](projects/um-hr/hr-chatbot.md) | todo | Public policy-handbook demo |
-| U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: people and the monthly clock |
+| U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: planted causes, promotions, managers |
 | U-M HR | [Databricks medallion pipeline](projects/um-hr/databricks-medallion.md) | todo | Pipeline on simulator data in Free Edition |
 | U-M HR | [Report and data catalogue](projects/um-hr/data-catalogue.md) | todo | Open template for Midwestern State |
 | U-M HR | [Leadership reporting](projects/um-hr/leadership-reporting.md) | todo | Description only |
