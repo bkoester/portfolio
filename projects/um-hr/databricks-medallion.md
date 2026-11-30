@@ -31,9 +31,10 @@ schemas, all code in GitHub.
 
 ## To resolve
 
-Order of work is in the [build plan](midwestern-state-plan.md) (phases 2 and 4).
+Order of work is in the simulator repo's [plan](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/plan.md) (phases 2 and 4).
 
-- [ ] Check whether Free Edition serverless compute can reach the OPM API; if not, pull files on the EC2 host and upload
+- [x] Free Edition serverless compute has outbound internet limited to trusted domains (Databricks docs, checked
+  2026-11-29): download the OPM files on the laptop and upload them
 - [ ] Pipeline design note: layers, tables, refresh cadence
 - [ ] Build it
 - [ ] Databricks certification
