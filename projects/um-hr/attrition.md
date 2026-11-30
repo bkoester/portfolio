@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads and signs off the schema draft in the simulator repo; then code
+next: Simulator phase 3a, people and the monthly clock (setup tables are built)
 ---
 
 # Attrition modeling
@@ -75,7 +75,8 @@ people with a second appointment; planted unfairness kept; local first with
 a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, cause recovery for researchers.
 
 - [x] Simulator spec and build plan (in the simulator repo)
-- [ ] Schema on paper: draft 0.1 written in the simulator repo (docs/schema.md); Ben marks it up
+- [x] Schema signed off for now (2026-11-29); schema file and setup-table generators written
+- [ ] Simulator: people, the monthly clock, causes, mess
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
-- [ ] Build the simulator, pipeline and models locally, then the Databricks version
+- [ ] Pipeline in PySpark (decided) and models, locally, then the Databricks version
 - [ ] Write the case study
