@@ -1,14 +1,18 @@
 ---
 title: College scraper
 bucket: live
-status: todo
+status: done
+publish: false
 visibility: public
 repos: [college-scraper]
 papers: []
-next: Fold the 15 setup documents into one README
+next: Shelved (Ben, 2026-11-29): no results to report, not worth a case study
 ---
 
 # College scraper
+
+Shelved on 2026-11-29. Ben's call: with no record of runs or accuracy it is not worth a case study. The repo is
+left as it is.
 
 An agent that reads university websites and pulls out structured facts, using a local language model (Ollama) to
 decide where to go and Microsoft's Playwright MCP server to drive the browser.
