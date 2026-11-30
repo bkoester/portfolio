@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: []
 papers: []
-next: Ben reviews the simulator spec; then build the simulator
+next: Ben settles the decisions in the build plan
 ---
 
 # Attrition modeling
@@ -65,6 +65,8 @@ So the two datasets split the work:
 - **Midwestern State**: person-level prediction, planted causes, leakage traps and fairness checks.
 
 ## To resolve
+
+Order of work is in the [build plan](midwestern-state-plan.md).
 
 - [ ] Simulator spec: drafted 2026-11-29 in [midwestern-state-spec.md](midwestern-state-spec.md); Ben to accept or change the assumptions
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
