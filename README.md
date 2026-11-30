@@ -47,7 +47,7 @@ board below, and later the website, can be generated from it.
 | Live | [Ask Ben](projects/live/ask-ben.md) | todo | Ben writes the first published answers |
 | Live | [WCC pathfinder](projects/live/wcc-pathfinder.md) | todo | Write the case study |
 | Live | [Car search](projects/live/car-search.md) | todo | Make public; write the case study |
-| Live | [College scraper](projects/live/college-scraper.md) | todo | Consolidate setup docs into one README |
+| Live | [College scraper](projects/live/college-scraper.md) | shelved | Not worth a case study (2026-11-29) |
 | U-M HR | [HR chatbot](projects/um-hr/hr-chatbot.md) | todo | Public policy-handbook demo |
 | U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | todo | Build the Midwestern State simulator |
 | U-M HR | [Databricks medallion pipeline](projects/um-hr/databricks-medallion.md) | todo | Pipeline on simulator data in Free Edition |
