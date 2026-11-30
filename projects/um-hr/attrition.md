@@ -78,6 +78,7 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 - [x] Simulator spec and build plan (in the simulator repo)
 - [x] Schema signed off for now (2026-11-29); schema file and setup-table generators written
 - [x] Simulator: people and the monthly clock (2026-11-30)
+- [x] Simulator: reality checks and a report page written by every build (2026-11-30); its findings are the open questions in the simulator's plan
 - [ ] Simulator: planted causes, promotions, managers, pay, the COVID calendar
 - [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
