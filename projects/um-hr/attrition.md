@@ -67,8 +67,9 @@ So the two datasets split the work:
 ## To resolve
 
 Plan and spec live in the simulator repo (private until alpha): [plan](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/plan.md),
-[spec](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/spec.md). Decided 2026-11-29: vendor-standard table names; about 30,000 people (about 70% staff, 15% faculty,
-15% temporary; causes and prediction tasks on regular staff); window
+[spec](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/spec.md). Decided 2026-11-29 and 2026-11-30: vendor-standard table names; 40,000 people by the end of 2025, growing about 1% a year
+(about 70% staff, 15% faculty, 15% temporary; causes and prediction tasks on regular staff); departments
+drift at their own rates; window
 2018 to 2025 with hires back to 2000; eight planted causes with no promise of recovery; a COVID dip and
 recovery; 14% quit rate; 20 job families with 5 to 20 job codes each; faculty, staff and temporary job types; 2% of
 people with a second appointment; planted unfairness kept; local first with
