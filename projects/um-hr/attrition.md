@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Simulator phase 3b, the planted causes, promotions, managers and pay (people and the clock are built)
+next: Simulator phase 3b step 3, managers and reporting lines and the three causes that hang on them (promotion, stuck in grade and the planted unfairness are built)
 ---
 
 # Attrition modeling
@@ -79,9 +79,10 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 - [x] Schema signed off for now (2026-11-29); schema file and setup-table generators written
 - [x] Simulator: people and the monthly clock (2026-11-30)
 - [x] Simulator: reality checks and a report page written by every build (2026-11-30)
-- [x] Simulator: the fourteen faults the report found are fixed and tracked in a gap register the build writes (2026-11-30); seven choices made while fixing them wait for Ben's yes
+- [x] Simulator: the fourteen faults the report found are fixed and tracked in a gap register the build writes (2026-11-30); the seven choices made while fixing them are settled (merit increases changed to 2 to 3% a year)
 - [x] Simulator, causes step 1: the cause frame, the per-person monthly answer key, the COVID calendar on quitting and hiring (2026-11-30)
-- [ ] Simulator, causes steps 2 to 5: promotions and stuck in grade; managers and team departures; market pay and remote work; involuntary exits, second jobs, leave
+- [x] Simulator, causes step 2: promotion along career tracks, stuck in grade, and the planted unfairness (one group promoted more slowly), each recovered from the answer key by the build report (2026-11-30)
+- [ ] Simulator, causes steps 3 to 5: managers and team departures; market pay and remote work; involuntary exits, second jobs, leave
 - [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Pipeline in PySpark (decided) and models, locally, then the Databricks version
