@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Phase 1, the schema on paper (plan lives in the simulator repo)
+next: Ben marks up the schema draft in the simulator repo
 ---
 
 # Attrition modeling
@@ -67,12 +67,13 @@ So the two datasets split the work:
 ## To resolve
 
 Plan and spec live in the simulator repo (private until alpha): [plan](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/plan.md),
-[spec](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/spec.md). Decided 2026-11-29: vendor-standard table names, about 30,000 staff, window
-2018 to 2025 with hires back to 2000, four planted causes (tenure, pay below market, stuck in level, new
-manager), planted unfairness kept, local first with a Databricks version.
+[spec](https://github.com/bkoester/midwestern-state-hr-simulator/blob/main/docs/spec.md). Decided 2026-11-29: vendor-standard table names; about 30,000 staff; window
+2018 to 2025 with hires back to 2000; eight planted causes with no promise of recovery; a COVID dip and
+recovery; 14% quit rate; 20 job families with 5 to 20 job codes each; planted unfairness kept; local first with
+a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, cause recovery for researchers.
 
 - [x] Simulator spec and build plan (in the simulator repo)
-- [ ] Schema on paper, from the vendor's public documentation; Ben marks it up
+- [ ] Schema on paper: draft 0.1 written in the simulator repo (docs/schema.md); Ben marks it up
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Build the simulator, pipeline and models locally, then the Databricks version
 - [ ] Write the case study
