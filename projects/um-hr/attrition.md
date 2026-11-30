@@ -80,7 +80,8 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 - [x] Simulator: people and the monthly clock (2026-11-30)
 - [x] Simulator: reality checks and a report page written by every build (2026-11-30)
 - [x] Simulator: the fourteen faults the report found are fixed and tracked in a gap register the build writes (2026-11-30); seven choices made while fixing them wait for Ben's yes
-- [ ] Simulator: planted causes, promotions, managers, pay, the COVID calendar
+- [x] Simulator, causes step 1: the cause frame, the per-person monthly answer key, the COVID calendar on quitting and hiring (2026-11-30)
+- [ ] Simulator, causes steps 2 to 5: promotions and stuck in grade; managers and team departures; market pay and remote work; involuntary exits, second jobs, leave
 - [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Pipeline in PySpark (decided) and models, locally, then the Databricks version
