@@ -1,11 +1,13 @@
 ---
 title: Home solar and battery advisor
 bucket: live
-status: in-progress
+status: done
+publish: true
+site_order: 12
 visibility: description-only
 repos: [solar, cloud9solar, solar_docker]
 papers: []
-next: Ben checks the write-up and decides whether the dollar figures go public
+next: On the site once Ben has read the pull request. Remaining items are under To resolve
 ---
 
 # Home solar and battery advisor
@@ -101,12 +103,6 @@ From the system's own daily evaluation log, 23 May to 23 October 2026 (97 scored
 - Over the 110 logged days, which are mostly summer, the bill was 80% lower than buying everything from the
   grid ($257 saved), with 68% of consumption covered without the grid.
 
-**Open questions**
-
-- The evaluation log's last row is 23 October 2026. Either the evaluator has not written since, or the copy
-  used here was not current.
-- Why the dashboard was changed in June 2026 from an advisor that told you what to do into a reporting page.
-
 ## Where it stands
 
 Alerts go straight to a Discord channel. The bot does a decent job of answering questions from the weather
@@ -153,14 +149,17 @@ local days and returned totals, instead of leaving that to the model.
 
 ## To resolve
 
-- [ ] Ben: check the write-up, and whether the dollar figures go public
+- [x] Dollar figures can go public for now (Ben, 2026-11-30)
+- [ ] Ben: read the write-up in the site pull request before it is merged
 - [ ] Ben: check "What I'd do differently"
 - [ ] Notebook 4's closing summary quotes errors of about 4.5 and 6.65 kWh; its own outputs say 4.85 and 8.43
 - [x] Live accuracy from the evaluation log (through 23 October 2026)
-- [ ] Why the evaluation log stops on 23 October 2026
+- [ ] Why the evaluation log stops on 23 October 2026: either the evaluator has not written since, or the
+      copy used here was not current. The page gives the dates the live numbers cover and leaves it there
 - [x] Live prediction switched to the monthly average in the code (2026-11-10)
 - [ ] Ben: deploy it (SAM for the Lambdas, deploy.sh for the dashboard)
-- [ ] Why the dashboard pivoted from advisor to reporting
+- [ ] Ben: why the dashboard was changed in June 2026 from an advisor that told you what to do into a
+      reporting page (taken off the public page as an open question; worth a sentence there once answered)
 - [ ] Before the repo could go public: remove the site location and station ID, and a code comment that names
       a utility bill file
 - [ ] One or two figures: forecast against actual, and the shading surface
