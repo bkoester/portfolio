@@ -84,6 +84,7 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 - [x] Simulator, causes step 2: promotion along career tracks, stuck in grade, and the planted unfairness (one group promoted more slowly), each recovered from the answer key by the build report (2026-11-30)
 - [x] Simulator, causes step 3: managers and teams, with a new manager, the manager's hidden trait and teammates quitting as causes; the build rebuilds two of them from the job table and matches the answer key (2026-11-30)
 - [x] Simulator, causes step 4: market pay and work mode, with pay below market and losing remote work as causes; all eight causes built and each recovered by the build (2026-11-30)
+- [x] Simulator: a table of every department's target and headcount by month, and a standing check that none runs away from its target (2026-11-30)
 - [ ] Simulator, step 5: involuntary exits, second jobs, leave; then the review, training, leave and benefits tables
 - [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
