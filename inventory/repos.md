@@ -7,7 +7,8 @@ portfolio needs from it.
 | --- | --- | --- | --- | --- |
 | ec2-infra | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Strip account IDs and the default subnet ID; then public |
 | ec2-apps | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Review for secrets; then public alongside ec2-infra |
-| university-postings | private | live | [university-postings](../projects/live/university-postings.md) | Remove personal tooling; check history for .env; then public |
+| university-job-postings | public | live | [university-postings](../projects/live/university-postings.md) | Findings script, counts and report; written by an export from the private scraper repo |
+| postings scraper | private | live | [university-postings](../projects/live/university-postings.md) | Keep private |
 | ask-ben | public | live | [ask-ben](../projects/live/ask-ben.md) | Review eval results |
 | site | public | live | [ask-ben](../projects/live/ask-ben.md) | Add projects and publications pages |
 | wcc-pathfinder | private | live | [wcc-pathfinder](../projects/live/wcc-pathfinder.md) | Case study drafted (2026-11-30); then public |

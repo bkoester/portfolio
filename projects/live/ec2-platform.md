@@ -61,7 +61,7 @@ flowchart TB
 
 ## Apps it runs
 
-university-postings (scraper, feed and explorer), ask-ben (database, API, evaluation), wcc-pathfinder, a
+the job postings tracker (scraper, feed and explorer), ask-ben (database, API, evaluation), wcc-pathfinder, a
 [solar dashboard and Discord bot](solar.md), a journal dashboard, the workspace project-notes agent, and fantrax: 15 containers
 and nine scheduled jobs.
 

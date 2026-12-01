@@ -140,7 +140,7 @@ list. Abstracts, circulars and proposals are listed in [other outputs](papers/ot
 1. Consolidate the grade-penalty repos and archive the tutorial clutter
 2. Rename LARC column names in TOF and LASI_2019_equity
 3. Publications page on benkoester.com, generated from the publications JSON
-4. Clean up university-postings and ec2-infra and make them public
+4. Clean up ec2-infra and make it public
 5. Build the Midwestern State simulator
 6. Attrition case study on the simulator
 7. Databricks medallion pipeline and catalogue on the same data

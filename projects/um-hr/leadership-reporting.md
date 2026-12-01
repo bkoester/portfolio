@@ -17,5 +17,5 @@ instead of hunting for them.
 
 ## Public parallel
 
-The [Job postings](../live/university-postings.md) explorer and the [EC2 host](../live/ec2-platform.md) show the same
+The [job postings](../live/university-postings.md) explorer and the [EC2 host](../live/ec2-platform.md) show the same
 pattern on public data: data pipeline, generated pages, hosted with access control.
