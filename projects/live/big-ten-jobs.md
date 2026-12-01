@@ -1,12 +1,13 @@
 ---
 title: University job postings tracker
 bucket: live
-status: in-progress
-publish: false
+status: done
+publish: true
+site_order: 14
 visibility: description-only
 repos: [big-ten-jobs]
 papers: []
-next: Ben checks the write-up; re-run the findings script for the weekly counts
+next: On the site once Ben has read the pull request and decided how the page names the sites; then re-run the findings script for the weekly counts
 ---
 
 # University job postings tracker
@@ -74,6 +75,12 @@ The three universities in states with a pay-transparency law state pay on 85 to 
 school reaches half. Open question: Purdue's 0% across 476 postings may be the SuccessFactors extractor not
 reading pay at all, not Purdue never stating it.
 
+One to watch: Ohio has no state law, but Columbus, where Ohio State is, passed a city ordinance in late 2025
+requiring a pay range in job postings, enforced from 1 January 2027
+([summary](https://www.vorys.com/publication-columbus-ohio-employers-prepare-for-new-pay-transparency-requirements)).
+Whether it reaches a state university is a legal question this page does not answer. Ohio State's 11% is the
+before picture either way.
+
 **Two posting styles**
 
 Median days a posting stayed listed, closed postings only:
@@ -138,6 +145,8 @@ Of 884 open postings, 70% are on-site, 26% hybrid and 3% remote.
 - [ ] Ben: check "What I'd do differently"
 - [ ] Ben: decide how the public page names the sites. The repo's own survey notes that Workday's terms ask
       for written permission for automated access and that one school's robots.txt disallows its search path
-- [ ] The repo also holds a personal job feed and fit scoring. They stay out of this write-up and need to come
-      out of the repo (or onto a private branch) before it goes public
+- [ ] The repo also holds personal tooling that is no part of this write-up. It needs to come out of the
+      repo (or onto a private branch) before the repo goes public
+- [ ] State laws in the table checked on 2026-11-30 (none of MI, PA, TX, OH, KY, IA, IN has a statewide law);
+      re-check when the numbers are refreshed, and look at Ohio State again after January 2027
 - [ ] Check history for any committed .env or API keys

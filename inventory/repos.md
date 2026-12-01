@@ -7,7 +7,7 @@ portfolio needs from it.
 | --- | --- | --- | --- | --- |
 | ec2-infra | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Strip account IDs and the default subnet ID; then public |
 | ec2-apps | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Review for secrets; then public alongside ec2-infra |
-| big-ten-jobs | private | live | [big-ten-jobs](../projects/live/big-ten-jobs.md) | Remove personal search and fit scoring; check history for .env; then public |
+| big-ten-jobs | private | live | [big-ten-jobs](../projects/live/big-ten-jobs.md) | Remove personal tooling; check history for .env; then public |
 | ask-ben | public | live | [ask-ben](../projects/live/ask-ben.md) | Review eval results |
 | site | public | live | [ask-ben](../projects/live/ask-ben.md) | Add projects and publications pages |
 | wcc-pathfinder | private | live | [wcc-pathfinder](../projects/live/wcc-pathfinder.md) | Write case study; then public |
