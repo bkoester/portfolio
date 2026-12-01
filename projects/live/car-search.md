@@ -6,7 +6,7 @@ publish: false
 visibility: public
 repos: [car-search]
 papers: []
-next: Ben reads the draft and fills in the two things only he knows (what the tool changed about the purchase, and what he would do differently)
+next: Ben reads the draft with his own account of what it changed now written in; then publish and add screenshots
 ---
 
 # Car search
@@ -14,7 +14,7 @@ next: Ben reads the draft and fills in the two things only he knows (what the to
 Can one buyer see every hybrid for sale within 100 miles, with what the government knows about each model year
 beside the price? Yes: a tracker built for one real purchase joined dealer and private listings to federal
 safety, recall, complaint, fuel-economy and insurance-loss data, ran for nine weeks on a free data tier, and was
-archived the day the shopping ended.
+archived the day the shopping ended. What it bought was peace of mind more than a better price.
 
 ## The problem
 
@@ -69,8 +69,21 @@ Built and used between 3 September and 7 November 2026.
 - A refresh of used, certified and private listings cost about 28 of the month's 500 calls; a narrow refresh
   of two models cost about 7.
 
-Open question: what the tool changed about the purchase. Whether the car bought was one it ranked highly, and
-whether a digest or a dossier ruled anything out, is not recorded in the repo.
+**What it changed about the purchase**
+
+- **Peace of mind, mostly.** Instinct would have been right for the most part. The car that was bought ranked
+  well on the shortlist.
+- **One assumption was wrong:** that Ann Arbor would be the most expensive place to buy. There were cheaper
+  cars, and perhaps slightly better deals, but they were an hour and a half to two hours away.
+- **A feel for the market.** How often the cars of interest come up within an hour's drive, what condition
+  they are in, and what there was to like about each.
+- **What to ask.** The searches of owner forums and NHTSA records, and the links to vehicle-history reports,
+  did not give the whole picture of any one car. They did say what to ask about, recalls above all, and they
+  ruled out makes and models whose known problems were already showing in the price.
+- **A shared notebook.** Being able to flag cars, comment on them and pass notes around the family was used
+  throughout.
+- **More deliberation, not less.** The decision probably took longer with the tool than without it, and that
+  was worth it.
 
 ## Running it
 
@@ -95,15 +108,19 @@ whether a digest or a dossier ruled anything out, is not recorded in the repo.
 
 ## What I'd do differently
 
+- Research the sale, not only the car. Some dealers push add-ons such as extended warranties very hard after
+  the car and the price are all but settled, and nothing in the tool prepared for that. Next time it would
+  gather what is known about each dealer's closing practices alongside the car's history.
 - Decide the refresh budget before writing the scheduler. The free tier's limits were known on day one, and
   the timer was built and then removed.
 
 ## To resolve
 
-- [ ] Ben: read the draft
-- [ ] Ben: what the tool changed about the purchase (Results, open question). Say as much or as little about
-      the car as you want on a public page
-- [ ] Ben: check "What I'd do differently"; it is a guess from the commit history
+- [ ] Ben: read the draft, then say publish
+- [x] What the tool changed about the purchase: written from Ben's account (2026-11-30). The car itself is
+      not named
+- [ ] Ben: the first "What I'd do differently" is yours; the second (the refresh budget) is still a guess from
+      the commit history. Keep or cut
 - [ ] Make the repo public (it is archived; if GitHub won't change visibility while archived, unarchive, flip,
       re-archive). The bucket name and laptop paths were scrubbed on 2026-11-08
 - [ ] Two or three screenshots: the price map, a complaint digest, a shortlist ranking. These need the app

@@ -5,7 +5,7 @@ status: in-progress
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Simulator phase 3b step 4, market pay and work mode with the two causes that hang on them (six of eight causes, managers and the planted unfairness are built)
+next: Simulator phase 3b step 5, involuntary exits, second appointments and paid leave, then the review, training, leave and benefits tables (all eight causes are built)
 ---
 
 # Attrition modeling
@@ -83,7 +83,8 @@ a Databricks version. Purpose in order: a place to prove ML, text-to-SQL later, 
 - [x] Simulator, causes step 1: the cause frame, the per-person monthly answer key, the COVID calendar on quitting and hiring (2026-11-30)
 - [x] Simulator, causes step 2: promotion along career tracks, stuck in grade, and the planted unfairness (one group promoted more slowly), each recovered from the answer key by the build report (2026-11-30)
 - [x] Simulator, causes step 3: managers and teams, with a new manager, the manager's hidden trait and teammates quitting as causes; the build rebuilds two of them from the job table and matches the answer key (2026-11-30)
-- [ ] Simulator, causes steps 4 and 5: market pay and remote work; involuntary exits, second jobs, leave
+- [x] Simulator, causes step 4: market pay and work mode, with pay below market and losing remote work as causes; all eight causes built and each recovered by the build (2026-11-30)
+- [ ] Simulator, step 5: involuntary exits, second jobs, leave; then the review, training, leave and benefits tables
 - [ ] Simulator: the mess and the traps
 - [ ] Group-level exit curves on the federal data (tenure hazard by agency, occupation, grade; quits vs retirements)
 - [ ] Pipeline in PySpark (decided) and models, locally, then the Databricks version
