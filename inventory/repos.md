@@ -10,7 +10,7 @@ portfolio needs from it.
 | university-postings | private | live | [university-postings](../projects/live/university-postings.md) | Remove personal tooling; check history for .env; then public |
 | ask-ben | public | live | [ask-ben](../projects/live/ask-ben.md) | Review eval results |
 | site | public | live | [ask-ben](../projects/live/ask-ben.md) | Add projects and publications pages |
-| wcc-pathfinder | private | live | [wcc-pathfinder](../projects/live/wcc-pathfinder.md) | Write case study; then public |
+| wcc-pathfinder | private | live | [wcc-pathfinder](../projects/live/wcc-pathfinder.md) | Case study drafted (2026-11-30); then public |
 | college-scraper | public | live | [college-scraper](../projects/live/college-scraper.md) | Fold setup docs into one README |
 | workspace | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Keep private; mention as an app on the host |
 | pages | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Keep private |

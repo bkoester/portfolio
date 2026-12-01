@@ -1,57 +1,112 @@
 ---
 title: Car search
 bucket: live
-status: todo
+status: in-progress
+publish: false
 visibility: public
 repos: [car-search]
 papers: []
-next: Make the repo public; write the case study
+next: Ben reads the draft and fills in the two things only he knows (what the tool changed about the purchase, and what he would do differently)
 ---
 
 # Car search
 
-A data-backed used-car decision tool: every hybrid and plug-in hybrid listing within 100 miles of Ann Arbor,
-joined to federal safety, recall, complaint, fuel-economy and insurance-loss data, with AI digests and research
-dossiers per model-year. Built for one real purchase, used to completion, and archived on 2026-11-07.
+Can one buyer see every hybrid for sale within 100 miles, with what the government knows about each model year
+beside the price? Yes: a tracker built for one real purchase joined dealer and private listings to federal
+safety, recall, complaint, fuel-economy and insurance-loss data, ran for nine weeks on a free data tier, and was
+archived the day the shopping ended.
 
 ## The problem
 
-Car listings show price and miles. Whether a given model-year has a known hybrid-system problem, what owners
-complain about, and whether a price is good for that exact car are scattered across a dozen government and
-industry sources.
+A car listing shows price and miles. Whether that model year has a known hybrid-system fault, what owners
+complain about, whether the manufacturer has quietly extended a warranty, and whether the price is good for that
+exact car are spread across a dozen government and industry sources. No listing site puts them side by side,
+and none keeps a car's price history once the ad is gone.
 
 ## Data
 
-- Listings and private-seller ads from the Marketcheck API, kept to a 450-call monthly budget with a ledger
-- NHTSA safety ratings, recalls, owner complaints, and manufacturer service bulletins (flat files, five-year
-  spans)
-- EPA fuel economy, electric range and charge times
-- IIHS-HLDI insurance-loss indexes by model
+- **Listings.** Dealer inventory and private-seller ads from the Marketcheck API: price, miles, trim, dealer,
+  VIN. New, certified and used hybrids and plug-in hybrids within 100 miles of Ann Arbor.
+- **Safety.** NHTSA star ratings, recall counts and owner complaints, with the complaint narratives.
+- **Manufacturer bulletins.** Every technical service bulletin, service campaign and warranty extension a
+  manufacturer files with NHTSA, from the agency's flat files, 2015 to today.
+- **Fuel economy.** EPA mileage, electric range and charge times.
+- **Insurance losses.** IIHS-HLDI's published index of what insurers paid out per model against the average.
+
+Everything but the listings is free and needs no key. The listings come from a free tier that allows 500 calls
+a month and will not page past 500 rows, and most of the design follows from those two limits.
 
 ## Approach
 
-- Python ingestion with deduplication rules (dealer groups that re-list national inventory, placeholder VINs)
-- SQLite with full price history; delisted cars kept as a "gone" view, the closest free proxy for sold prices
-- FastAPI back end and SvelteKit front end: sortable table, price map coloured against the median of comparable
-  cars, histograms by price, miles and days on market
-- Claude Haiku on Bedrock digests owner complaints per model-year on demand, told to count honestly and add no
-  outside knowledge
-- A Claude Code worker on the [EC2 host](ec2-platform.md) writes cited research dossiers and ranks a shortlist
-  against an editable preference text; it sees model-year facts only, never a VIN or dealer
-- Every metered or paid action is password-gated and fails closed
+- **Ingest and de-duplicate.** One query per condition and powertrain. Two traps had to be handled: dealer
+  groups that list every store's cars nationwide under one Michigan address, and new cars listed under
+  placeholder VINs for units still in transit.
+- **Never delete.** SQLite, with a price row every time a price changes. A car that leaves the feed is marked
+  gone, not removed, so its last asking price and time on the market stay. That is the nearest thing to
+  sold-price data a free tier allows.
+- **A table, a map and histograms.** A FastAPI back end and a SvelteKit front end. The map colours each car
+  against the median of comparable cars (same model family, powertrain, condition and year), so a pin says
+  "12% below the median of nine like it".
+- **Complaints, digested.** Claude Haiku on Bedrock reads the owner complaints for a model year and returns
+  themes with counts, safety-critical reports and questions to ask the dealer. It is told to count honestly
+  and add nothing from outside the complaints.
+- **Research dossiers.** A Claude Code worker on the [EC2 host](ec2-platform.md), allowed web search and
+  nothing else, writes a cited dossier for a model year: known problems, hybrid-system longevity, what to
+  check at purchase. It is given model-year facts only, never a VIN or a dealer.
+- **Shortlist ranking.** Ticked cars are ranked against a preference text that can be edited on the page, with
+  a verdict, a score per criterion and a "watch out" for each car.
+- **Spending is deliberate.** Every metered or paid action asks for a password and fails closed if none is set.
+  Every API call goes in a ledger, and a refresh refuses to start once the month's budget is used.
 
 ## Results
 
-Open question: how many listings and model-years it tracked, and how the ranking held up against the car
-actually bought.
+Built and used between 3 September and 7 November 2026.
+
+- At retirement the database held 192 cars that had been starred, annotated, ruled out or flagged, 19 complaint
+  digests, 18 research dossiers and three shortlist rankings.
+- About 180 model years were on sale locally at a time. New hybrids alone ran to about 850 listings, well past
+  the 500-row limit.
+- A refresh of used, certified and private listings cost about 28 of the month's 500 calls; a narrow refresh
+  of two models cost about 7.
+
+Open question: what the tool changed about the purchase. Whether the car bought was one it ranked highly, and
+whether a digest or a dossier ruled anything out, is not recorded in the repo.
+
+## Running it
+
+- **The schedule ate the budget.** A refresh every two days used about 400 of the 500 monthly calls on its own.
+  It was removed; every refresh became a button press with a password.
+- **The row ceiling.** When a query passes 500 rows the sweep splits it by make, then model, then year, using
+  the counts the first page already returned, so a split costs one extra call.
+- **Missing is not bad.** An early shortlist packet read an unset accident flag as a branded title. Absent data
+  is now passed as "not reported".
+- **History that would have vanished.** The provider returns whatever is in its index today, and old records
+  age out. Per-car market history is merged into what is held, never replaced.
+- **A model that talks before it writes.** The research worker sometimes narrated before the dossier began;
+  everything before the first heading is dropped.
+- **Retired on purpose.** When the shopping ended the app came off the host the same day. The repo keeps the
+  host configuration and a restore runbook, and a final database snapshot went to cold storage, so it can
+  come back in about half an hour.
 
 ## Code
 
-- [car-search](https://github.com/bkoester/car-search)
+- car-search (private and archived; to be made public): ingestion, enrichment, the complaint digests, the
+  research and ranking workers, the API and the front end
+
+## What I'd do differently
+
+- Decide the refresh budget before writing the scheduler. The free tier's limits were known on day one, and
+  the timer was built and then removed.
 
 ## To resolve
 
-- [ ] Make the repo public (it is archived; if GitHub won't change visibility while archived, unarchive, flip, re-archive)
-- [ ] Optional scrub before flipping: ARCHIVED.md names the S3 backup bucket and SSM parameter paths, and
-      CLAUDE.md has laptop paths. None are secrets, but there's no reason to publish them
-- [ ] Two or three screenshots for the case study
+- [ ] Ben: read the draft
+- [ ] Ben: what the tool changed about the purchase (Results, open question). Say as much or as little about
+      the car as you want on a public page
+- [ ] Ben: check "What I'd do differently"; it is a guess from the commit history
+- [ ] Make the repo public (it is archived; if GitHub won't change visibility while archived, unarchive, flip,
+      re-archive). The bucket name and laptop paths were scrubbed on 2026-11-08
+- [ ] Two or three screenshots: the price map, a complaint digest, a shortlist ranking. These need the app
+      running from the snapshot
+- [ ] Counts in Results come from ARCHIVED.md and the README, not from the database snapshot. Tighten them if
+      the snapshot is opened
