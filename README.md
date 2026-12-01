@@ -42,14 +42,14 @@ board below, and later the website, can be generated from it.
 | Past | [Equity-analytics workshop (LASI 2019)](projects/past/lasi-equity-workshop.md) | todo | Rename columns; present as teaching |
 | Past | [MaxBCG galaxy cluster finder and catalog](projects/past/maxbcg.md) | done | — |
 | Live | [Self-healing EC2 host](projects/live/ec2-platform.md) | done | Make both repos public |
-| Live | [Home solar and battery advisor](projects/live/solar.md) | in-progress | Ben checks the write-up |
-| Live | [University job postings tracker](projects/live/university-postings.md) | in-progress | Ben runs the findings script |
+| Live | [Home solar and battery advisor](projects/live/solar.md) | done | On the site once Ben has read the pull request |
+| Live | [University job postings tracker](projects/live/university-postings.md) | done | On the site once Ben has read the pull request; weekly counts need one more run |
 | Live | [Ask Ben](projects/live/ask-ben.md) | todo | Ben writes the first published answers |
 | Live | [WCC pathfinder](projects/live/wcc-pathfinder.md) | todo | Write the case study |
 | Live | [Car search](projects/live/car-search.md) | todo | Make public; write the case study |
 | Live | [College scraper](projects/live/college-scraper.md) | shelved | Not worth a case study (2026-11-29) |
 | U-M HR | [HR chatbot](projects/um-hr/hr-chatbot.md) | todo | Public policy-handbook demo |
-| U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: planted causes, promotions, managers |
+| U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: market pay and work mode, then the last two causes |
 | U-M HR | [Databricks medallion pipeline](projects/um-hr/databricks-medallion.md) | todo | Pipeline on simulator data in Free Edition |
 | U-M HR | [Report and data catalogue](projects/um-hr/data-catalogue.md) | todo | Open template for Midwestern State |
 | U-M HR | [Leadership reporting](projects/um-hr/leadership-reporting.md) | todo | Description only |
