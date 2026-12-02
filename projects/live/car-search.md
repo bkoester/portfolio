@@ -6,7 +6,7 @@ publish: false
 visibility: public
 repos: [car-search]
 papers: []
-next: Ben reads the draft with his own account of what it changed now written in; then publish and add screenshots
+next: Ben reads the draft and writes "What I'd do differently"; screenshots; settle the repo audit, make it public, then publish
 ---
 
 # Car search
@@ -51,8 +51,8 @@ a month and will not page past 500 rows, and most of the design follows from tho
   themes with counts, safety-critical reports and questions to ask the dealer. It is told to count honestly
   and add nothing from outside the complaints.
 - **Research dossiers.** A Claude Code worker on the [EC2 host](ec2-platform.md), allowed web search and
-  nothing else, writes a cited dossier for a model year: known problems, hybrid-system longevity, what to
-  check at purchase. It is given model-year facts only, never a VIN or a dealer.
+  page fetches and nothing else, writes a cited dossier for a model year: known problems, hybrid-system
+  longevity, what to check at purchase. It is given model-year facts only, never a VIN or a dealer.
 - **Shortlist ranking.** Ticked cars are ranked against a preference text that can be edited on the page, with
   a verdict, a score per criterion and a "watch out" for each car.
 - **Spending is deliberate.** Every metered or paid action asks for a password and fails closed if none is set.
@@ -62,7 +62,7 @@ a month and will not page past 500 rows, and most of the design follows from tho
 
 Built and used between 3 September and 7 November 2026.
 
-- At retirement the database held 192 cars that had been starred, annotated, ruled out or flagged, 19 complaint
+- At retirement the database held marks on 192 cars (stars, notes, rule-outs, ex-rental flags), 19 complaint
   digests, 18 research dossiers and three shortlist rankings.
 - About 180 model years were on sale locally at a time. New hybrids alone ran to about 850 listings, well past
   the 500-row limit.
@@ -98,8 +98,8 @@ Built and used between 3 September and 7 November 2026.
 - **A model that talks before it writes.** The research worker sometimes narrated before the dossier began;
   everything before the first heading is dropped.
 - **Retired on purpose.** When the shopping ended the app came off the host the same day. The repo keeps the
-  host configuration and a restore runbook, and a final database snapshot went to cold storage, so it can
-  come back in about half an hour.
+  host configuration and a restore runbook, and a final database snapshot went to S3, so it can come back in
+  about half an hour.
 
 ## Code
 
@@ -108,22 +108,29 @@ Built and used between 3 September and 7 November 2026.
 
 ## What I'd do differently
 
-- Research the sale, not only the car. Some dealers push add-ons such as extended warranties very hard after
-  the car and the price are all but settled, and nothing in the tool prepared for that. Next time it would
-  gather what is known about each dealer's closing practices alongside the car's history.
-- Decide the refresh budget before writing the scheduler. The free tier's limits were known on day one, and
-  the timer was built and then removed.
+<!-- Ben: this section is yours. The stub below is built only from what you said; rewrite it in your own words, then delete this line. -->
+
+- Research the sale, not only the car. The tool covered the car's history and the market, but nothing in it
+  prepared for the dealer's hard sell of extended warranties once the car and the price were settled. Next
+  time it would gather what is known about each dealer's warranty and add-on pitch before the visit.
 
 ## To resolve
 
 - [ ] Ben: read the draft, then say publish
 - [x] What the tool changed about the purchase: written from Ben's account (2026-11-30). The car itself is
       not named
-- [ ] Ben: the first "What I'd do differently" is yours; the second (the refresh budget) is still a guess from
-      the commit history. Keep or cut
-- [ ] Make the repo public (it is archived; if GitHub won't change visibility while archived, unarchive, flip,
-      re-archive). The bucket name and laptop paths were scrubbed on 2026-11-08
-- [ ] Two or three screenshots: the price map, a complaint digest, a shortlist ranking. These need the app
-      running from the snapshot
+- [ ] Ben: rewrite "What I'd do differently" in your own words. The stub holds only your warranty point; the
+      earlier guess about deciding the refresh budget first was cut because it came from the commit history,
+      not from you. Add it back if it is true
+- [ ] Before the repo goes public (audit 2026-12-02; no keys or tokens in any file version):
+  - [ ] S3 bucket name (`ARCHIVED.md`, `deploy/scripts/car-search-backup.sh`) and laptop paths (`CLAUDE.md`,
+        `ARCHIVED.md`) are still in the current files, not scrubbed
+  - [ ] `CAR_SEARCH_ZIP` defaults to a home zip code in `src/car_search/fetch.py`
+  - [ ] 30 of 35 commits carry the U-M email as author, 5 the personal one; going public shows both
+  - [ ] `docs/car-search-dealer-websites.*`: 431 dealer names, towns and websites (no phones or emails), plus
+        three private-seller rows with a town each. Keep, trim the private rows, or drop
+  - [ ] Then flip it (archived: if GitHub won't change visibility while archived, unarchive, flip, re-archive)
+- [ ] Screenshots, which need the app running from the snapshot: the price map, the expanded row with the
+      bulletins and complaint digest, a research dossier, a shortlist ranking, and the plots page
 - [ ] Counts in Results come from ARCHIVED.md and the README, not from the database snapshot. Tighten them if
       the snapshot is opened
