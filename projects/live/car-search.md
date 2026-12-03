@@ -6,7 +6,7 @@ publish: false
 visibility: public
 repos: [car-search]
 papers: []
-next: Screenshots; make the repo public and publish on Ben's word
+next: Site sync for images; make the repo public and publish on Ben's word
 ---
 
 # Car search
@@ -58,6 +58,34 @@ a month and will not page past 500 rows, and most of the design follows from tho
 - **Spending is deliberate.** Every metered or paid action asks for a password and fails closed if none is set.
   Every API call goes in a ledger, and a refresh refuses to start once the month's budget is used.
 
+## Screens
+
+Taken on the archived database snapshot, after the shopping ended.
+
+![Map of hybrid listings around southeast Michigan, each dot coloured by price against the median of comparable cars](car-search/1-price-map.png)
+
+The map: every listing within 100 miles of Ann Arbor, coloured against the median of comparable cars. A bigger
+dot is a better deal.
+
+![One listing opened up, showing its insurance-loss figures, two flagged NHTSA bulletins and the complaint digest](car-search/2-expanded-row-bulletins-digest.png)
+
+One car opened up: insurance losses for the model, the manufacturer bulletins with two flagged for the hybrid
+battery, and the complaint digest's themes and safety-critical reports.
+
+![A research dossier for the 2024 Toyota Prius with a verdict, known problems by year and a hybrid-system section](car-search/3-research-dossier.png)
+
+A research dossier for one model year: a verdict, known problems by year, the hybrid system, trims and what to
+check at purchase, each point cited.
+
+![The shortlist page with an editable preference text, the selected cars and a ranked list with verdicts and scores](car-search/4-shortlist-ranking.png)
+
+The shortlist: the preference text, the ticked cars, and a ranking with a verdict, scores and a "watch out" for
+each car.
+
+![Histograms of price and miles for all active listings, stacked by new, certified and used](car-search/5-plots.png)
+
+The plots page: price, miles and days on the market across all 1,354 active listings, split by condition.
+
 ## Results
 
 Built and used between 3 September and 7 November 2026.
@@ -103,7 +131,7 @@ Built and used between 3 September and 7 November 2026.
 
 ## Code
 
-- car-search (private and archived; to be made public): ingestion, enrichment, the complaint digests, the
+- car-search (private for now; to be made public): ingestion, enrichment, the complaint digests, the
   research and ranking workers, the API and the front end
 
 ## What I'd do differently
@@ -122,8 +150,13 @@ Built and used between 3 September and 7 November 2026.
 - [x] Repo audit before going public (2026-12-02): no keys or tokens in any version. Bucket name, laptop
       paths, home zip code and private-seller rows removed from every version, and commit emails moved to
       the GitHub noreply address, by a history rewrite. The repo is unarchived and still private
+- [ ] The screenshots commit (2026-12-02) carries Ben's personal email as author. Fine while the repo is
+      private; amend its author to the noreply address before making the repo public
 - [ ] Make the repo public, on Ben's word
-- [ ] Screenshots, which need the app running from the snapshot: the price map, the expanded row with the
-      bulletins and complaint digest, a research dossier, a shortlist ranking, and the plots page
+- [x] Screenshots (2026-12-02): Ben's own, taken on the snapshot and committed to car-search under
+      docs/screenshots. The five used here are resized copies; checked for zip, names, emails, bucket and
+      paths, and none show
+- [ ] The site sync passes no images through yet: `![alt](path)` comes out as plain text. The sync needs to
+      copy projects/live/car-search/*.png to the site before this one is published
 - [ ] Counts in Results come from ARCHIVED.md and the README, not from the database snapshot. Tighten them if
       the snapshot is opened
