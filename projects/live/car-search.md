@@ -1,12 +1,13 @@
 ---
 title: Car search
 bucket: live
-status: in-progress
-publish: false
+status: done
+publish: true
+site_order: 16
 visibility: public
 repos: [car-search]
 papers: []
-next: Email fix on car-search main; publish on Ben's word
+next: On the site once Ben merges the site pull request. One item remains under To resolve
 ---
 
 # Car search
@@ -142,21 +143,20 @@ Built and used between 3 September and 7 November 2026.
 
 ## To resolve
 
-- [ ] Ben: read the draft, then say publish
+- [x] Ben said publish (2026-12-03)
 - [x] What the tool changed about the purchase: written from Ben's account (2026-11-30). The car itself is
       not named
 - [x] "What I'd do differently": Ben's own text from 2026-11-30, restored 2026-12-02. The refresh-budget
       point was a guess from the commit history and is cut
 - [x] Repo audit before going public (2026-12-02): no keys or tokens in any version. Bucket name, laptop
       paths, home zip code and private-seller rows removed from every version, and commit emails moved to
-      the GitHub noreply address, by a history rewrite. The repo is unarchived and still private
-- [ ] The screenshots commit (2026-12-02) carries Ben's personal email as author, and the repo is now
-      public. The fix is on branch clean-author: Ben force-pushes it to main, then deletes the branch
+      the GitHub noreply address, by a history rewrite. The repo was then unarchived
+- [x] The screenshots commit (2026-12-02) carried Ben's personal email. Ben moved main onto the
+      noreply-author commit and deleted the extra branch (2026-12-03); every commit on main is clean
 - [x] Repo made public by Ben (2026-12-02)
 - [x] Screenshots (2026-12-02): Ben's own, taken on the snapshot and committed to car-search under
       docs/screenshots. The five used here are resized copies; checked for zip, names, emails, bucket and
       paths, and none show
-- [ ] The site sync passes no images through yet: `![alt](path)` comes out as plain text. The sync needs to
-      copy projects/live/car-search/*.png to the site before this one is published
+- [x] The site sync copies images since site pull request 5 (merged 2026-12-03)
 - [ ] Counts in Results come from ARCHIVED.md and the README, not from the database snapshot. Tighten them if
       the snapshot is opened
