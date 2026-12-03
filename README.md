@@ -46,7 +46,7 @@ board below, and later the website, can be generated from it.
 | Live | [University job postings tracker](projects/live/university-postings.md) | done | On the site once Ben has read the pull request; weekly counts need one more run |
 | Live | [Ask Ben](projects/live/ask-ben.md) | todo | Ben writes the first published answers |
 | Live | [WCC pathfinder](projects/live/wcc-pathfinder.md) | in-progress | Ben reads the draft; one worked path from the host |
-| Live | [Car search](projects/live/car-search.md) | in-progress | Site sync for images; make the repo public and publish on Ben's word |
+| Live | [Car search](projects/live/car-search.md) | in-progress | Email fix on car-search main; publish on Ben's word |
 | Live | [College scraper](projects/live/college-scraper.md) | shelved | Not worth a case study (2026-11-29) |
 | U-M HR | [HR chatbot](projects/um-hr/hr-chatbot.md) | todo | Public policy-handbook demo |
 | U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: involuntary exits, second jobs and leave; then the mess |

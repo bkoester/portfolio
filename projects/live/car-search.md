@@ -6,7 +6,7 @@ publish: false
 visibility: public
 repos: [car-search]
 papers: []
-next: Site sync for images; make the repo public and publish on Ben's word
+next: Email fix on car-search main; publish on Ben's word
 ---
 
 # Car search
@@ -131,7 +131,7 @@ Built and used between 3 September and 7 November 2026.
 
 ## Code
 
-- car-search (private for now; to be made public): ingestion, enrichment, the complaint digests, the
+- [car-search](https://github.com/bkoester/car-search): ingestion, enrichment, the complaint digests, the
   research and ranking workers, the API and the front end
 
 ## What I'd do differently
@@ -150,9 +150,9 @@ Built and used between 3 September and 7 November 2026.
 - [x] Repo audit before going public (2026-12-02): no keys or tokens in any version. Bucket name, laptop
       paths, home zip code and private-seller rows removed from every version, and commit emails moved to
       the GitHub noreply address, by a history rewrite. The repo is unarchived and still private
-- [ ] The screenshots commit (2026-12-02) carries Ben's personal email as author. Fine while the repo is
-      private; amend its author to the noreply address before making the repo public
-- [ ] Make the repo public, on Ben's word
+- [ ] The screenshots commit (2026-12-02) carries Ben's personal email as author, and the repo is now
+      public. The fix is on branch clean-author: Ben force-pushes it to main, then deletes the branch
+- [x] Repo made public by Ben (2026-12-02)
 - [x] Screenshots (2026-12-02): Ben's own, taken on the snapshot and committed to car-search under
       docs/screenshots. The five used here are resized copies; checked for zip, names, emails, bucket and
       paths, and none show
