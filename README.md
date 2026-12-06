@@ -49,7 +49,7 @@ board below, and later the website, can be generated from it.
 | Live | [Car search](projects/live/car-search.md) | done | On the site once Ben merges the site pull request |
 | Live | [College scraper](projects/live/college-scraper.md) | shelved | Not worth a case study (2026-11-29) |
 | U-M HR | [HR chatbot](projects/um-hr/hr-chatbot.md) | todo | Public policy-handbook demo |
-| U-M HR | [Attrition modeling](projects/um-hr/attrition.md) | in-progress | Simulator: involuntary exits, second jobs and leave; then the mess |
+| U-M HR | [Midwestern State HR simulator](projects/um-hr/attrition.md) | in-progress | Ben reads the draft; Databricks section when the workspace run lands |
 | U-M HR | [Databricks medallion pipeline](projects/um-hr/databricks-medallion.md) | todo | Pipeline on simulator data in Free Edition |
 | U-M HR | [Report and data catalogue](projects/um-hr/data-catalogue.md) | todo | Open template for Midwestern State |
 | U-M HR | [Leadership reporting](projects/um-hr/leadership-reporting.md) | todo | Description only |
