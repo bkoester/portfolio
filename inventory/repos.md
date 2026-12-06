@@ -19,6 +19,7 @@ portfolio needs from it.
 | solar_docker | private | live | [solar](../projects/live/solar.md) | Empty; superseded by solar; archive |
 | cloud9solar | private | live | [solar](../projects/live/solar.md) | Earliest version; superseded by solar; archive |
 | journal-dashboard | private | live | [ec2-platform](../projects/live/ec2-platform.md) | Keep private; mention as an app on the host |
+| midwestern-state-hr-simulator | private | um-hr | [attrition](../projects/um-hr/attrition.md) | Private until alpha; case study drafted (2026-12-06) |
 | fantrax | private | personal | — | Keep private |
 | whatsapp-nick-bot | private | personal | — | Keep private |
 | claude-code-prompts | private | personal | — | Keep private |
