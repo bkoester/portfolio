@@ -220,9 +220,9 @@ run row for row. Screenshots per the simulator's databricks-plan.md section 8. -
 
 ## Code
 
-- [midwestern-state-hr-simulator](https://github.com/bkoester/midwestern-state-hr-simulator) (private for
-  now): the simulator, the build checks and report, the gap register, the PySpark pipeline, the models and
-  their method report, and a generated data dictionary of every table, column and trap
+- [midwestern-state-hr-simulator](https://github.com/bkoester/midwestern-state-hr-simulator) (private):
+  the simulator, the build checks and report, the gap register, the PySpark pipeline, the models and their
+  method report, and a generated data dictionary of every table, column and trap
 
 ## What I'd do differently
 
@@ -241,7 +241,7 @@ simulator and its models; keep it that way.
 
 - [ ] Ben reads the draft
 - [ ] "What I'd do differently" in Ben's words
-- [ ] The repo is private. The site sync keeps the Code link only once the inventory lists it as public
+- [x] The repo stays private (Ben, 2026-12-06). The site shows its name without a link
 - [ ] Rebuild the model report on main and take every number from it. The AUC and trap tables come from the
       full run on the exit-trap build (simulator PR 15), which did not write the report; the top-10% figure
       comes from the report on main, one build earlier
