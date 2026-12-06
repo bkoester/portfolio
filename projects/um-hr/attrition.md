@@ -13,9 +13,9 @@ next: Ben reads the draft and writes "What I'd do differently"; the Databricks s
 
 Can an attrition model be built, tested and shown in public without a single real employee record? Yes, on a
 university that doesn't exist. Midwestern State is a workforce of 40,000 simulated month by month, with twelve
-planted causes of quitting and an answer key. Its HR extract is messy on purpose and full of leakage traps, a
-PySpark pipeline turns it into monthly snapshots, and five model families predict who quits within six and
-twelve months. The best rank who quits within a year at an AUC of 0.83, against 0.72 for ranking by length of
+planted causes of quitting and an answer key. Its HR extract follows the standard PeopleSoft HCM layout, is
+messy on purpose and is full of leakage traps. A PySpark pipeline turns it into monthly snapshots, and five
+model families predict who quits within six and twelve months. The best rank who quits within a year at an AUC of 0.83, against 0.72 for ranking by length of
 service, and level with ranking by each person's true monthly quit rate from the answer key.
 
 ## The problem
@@ -41,10 +41,12 @@ records.
   of the row in force on the date gets the wrong answer. Headcount grows from about 31,000 at the HR system's
   go-live in 2000 to 40,000 at the end of 2025: about 70% staff, 15% faculty and 15% temporary. A hidden
   warm-up from 1970 gives the 2018 workforce real careers behind it.
-- **Table structure.** Effective-dated tables shaped like vendor-delivered Oracle PeopleSoft HCM, from Oracle's
-  public documentation: job rows, employment, departments, job codes, salary grades, reviews, training, leave
-  balances and benefits. Tables the vendor doesn't deliver, such as market pay and work mode, are the
-  simulator's own and say so in their names.
+- **Table structure.** The tables follow vendor-delivered Oracle PeopleSoft HCM, taken from Oracle's public
+  documentation: job rows, employment, departments, job codes, salary grades, reviews, training, leave balances
+  and benefits. That is deliberate. PeopleSoft is the standard HR system across much of higher education, so
+  the extract reads like any PeopleSoft university's data, and the effective-dated joins and traps here are
+  the ones an analyst meets there. Tables the vendor doesn't deliver, such as market pay and work mode, are
+  the simulator's own and say so in their names.
 - **The extract.** One extract as of the end of 2025, covering 2018 to 2025: about 106,000 people and about a
   million job rows.
 - **Rates.** How quitting falls with years of service, and retirement rates by age, come from OPM's
