@@ -15,8 +15,8 @@ Can an attrition model be built, tested and shown in public without a single rea
 university that doesn't exist. Midwestern State is a workforce of 40,000 simulated month by month, with twelve
 planted causes of quitting and an answer key. Its HR extract follows the standard PeopleSoft HCM layout, is
 messy on purpose and is full of leakage traps. A PySpark pipeline turns it into monthly snapshots, and five
-model families predict who quits within six and twelve months. The best rank who quits within a year at an AUC of 0.83, against 0.72 for ranking by length of
-service, and level with ranking by each person's true monthly quit rate from the answer key.
+model families predict who quits within six and twelve months. The best rank who quits within a year at an
+AUC of 0.83, against 0.72 for ranking by length of service, and level with ranking by each person's true monthly quit rate from the answer key.
 
 ## The problem
 
