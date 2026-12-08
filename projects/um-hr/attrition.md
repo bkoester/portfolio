@@ -228,9 +228,11 @@ run row for row. Screenshots per the simulator's databricks-plan.md section 8. -
 
 ## What I'd do differently
 
-<!-- Ben's own words. -->
+<!-- Ben's own words. The line below is a draft from his note of 2026-12-08, for him to reword or cut. -->
 
-*Ben to write.*
+*Draft, for Ben to reword:* Dev and prod should be separate catalogs, not dev-prefixed schemas inside one
+catalog deployed from a laptop. Access is governed best at the catalog level, so prod can belong to service
+accounts alone while each developer works in dev, and changes reach prod only through CI/CD.
 
 ## To resolve
 
