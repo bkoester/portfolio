@@ -6,7 +6,7 @@ publish: false
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads the draft and writes "What I'd do differently"; the Databricks section goes in when the workspace run lands
+next: Ben reads the draft; the Databricks section goes in when the workspace run lands
 ---
 
 # Midwestern State HR simulator
@@ -228,11 +228,17 @@ run row for row. Screenshots per the simulator's databricks-plan.md section 8. -
 
 ## What I'd do differently
 
-<!-- Ben's own words. The line below is a draft from his note of 2026-12-08, for him to reword or cut. -->
+<!-- Ben's own words (2026-12-08), lightly tidied. -->
 
-*Draft, for Ben to reword:* Dev and prod should be separate catalogs, not dev-prefixed schemas inside one
-catalog deployed from a laptop. Access is governed best at the catalog level, so prod can belong to service
-accounts alone while each developer works in dev, and changes reach prod only through CI/CD.
+A couple of things I've learned so far, besides the tech:
+
+1. I didn't discover this; it's written in a bunch of places. Create separate catalogs for different
+   environments (dev, prod), because they need different access and permissions: service principals running
+   in prod, humans working in dev.
+2. GenAI is ready to help you do excessive testing in CI/CD on GitHub, to the point that it blows through
+   your 2,000 free minutes in the first few days of the month. While it's convenient, it's often excessive and
+   unnecessary, especially when the code changes are downstream (beyond the bronze layer). The testing was in
+   fact mostly spent on demonstrating the "validity/reality" of the simulation.
 
 ## To resolve
 
@@ -244,7 +250,7 @@ simulator and its models; keep it that way.
 ### Before this goes on the site
 
 - [ ] Ben reads the draft
-- [ ] "What I'd do differently" in Ben's words
+- [x] "What I'd do differently" in Ben's words (Ben, 2026-12-08)
 - [x] The repo stays private (Ben, 2026-12-06). The site shows its name without a link
 - [ ] Rebuild the model report on main and take every number from it. The AUC and trap tables come from the
       full run on the exit-trap build (simulator PR 15), which did not write the report; the top-10% figure
