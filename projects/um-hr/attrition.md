@@ -220,6 +220,17 @@ run row for row. Screenshots per the simulator's databricks-plan.md section 8. -
 
 *To come: the same pipeline and models running in a Databricks workspace, with every run tracked in MLflow.*
 
+## Pages
+
+Three pages from the simulator repo, each one file that opens in a browser with no network:
+
+- [Calibration](attrition/calibration.html): the exit curves built from OPM's public federal workforce data,
+  and the public turnover and tenure figures the simulator's settings are checked against.
+- [Data flow in Databricks](attrition/databricks-flow.html): a flowchart of where the tables go in the
+  workspace, from the delivered extract through bronze, silver and gold to the models and the dashboard.
+- [Data dictionary](attrition/data-dictionary.html): every table the build and the pipeline write, each
+  column, which tables the pipeline reads and where the traps are, with a box to find a table or column.
+
 ## Code
 
 - [midwestern-state-hr-simulator](https://github.com/bkoester/midwestern-state-hr-simulator) (private):

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data flow in Databricks</title>
+<style>
+/* VOICE work: technical lineage diagram for the project owner
+   IDEA a medallion run sheet: stages stacked top to bottom, the job that moves data printed on each hop
+   PICTURE the flow itself, laptop to dashboard, every table named, who makes it marked by colour
+   COLOUR aluminium ground, black ink; orange = mwsim_pipeline, blue = mwsim_metrics, green = stays on laptop; night #141517
+   TYPE system sans for text, system mono for table names; no web fonts, so the page works offline
+   LAYOUT laptop: stage rail left, stage body right, hops between; phone: rail label above each stage */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1e2023);--ink:light-dark(#111214,#ececee);--mut:light-dark(#575b62,#a0a4ab);--line:light-dark(#c9cbd0,#34373c);--pl:#ff4f00;--plt:light-dark(#fff1ea,#2a1a12);--mt:light-dark(#2557d6,#7ea2ff);--mtt:light-dark(#edf2ff,#161d33);--key:light-dark(#2f6f4f,#7cc7a0);--keyt:light-dark(#eaf4ee,#15241c);--cli:light-dark(#6b6f76,#8d9198)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:500;font-size:24px;letter-spacing:-.01em;margin:0 0 14px}
+.lede{font-size:17px;max-width:70ch;color:var(--mut);margin:0}
+.lede b{color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);background:var(--card);border-left:4px solid var(--cli)}
+.sw.p{border-left-color:var(--pl)}.sw.m{border-left-color:var(--mt)}.sw.k{background:var(--keyt);border-color:var(--key)}.sw.d{border:1px dashed var(--mut)}
+code,.t{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.flow{margin-top:28px}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:22px}
+.lab{padding-top:14px;border-top:2px solid var(--ink)}
+.lab b{display:block;font-weight:600;font-size:15px}
+.lab span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.body{padding:14px 0 6px;border-top:1px solid var(--line)}
+.ws{border:2px solid var(--pl);border-radius:10px;padding:0 16px 10px;margin:4px 0;position:relative}
+.ws>.tag{display:inline-block;position:relative;top:-13px;background:var(--bg);padding:0 8px;margin-left:-8px;font-size:14px;font-weight:600;color:var(--pl)}
+.ws>.tag code{color:var(--ink);font-weight:500}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
+.g h3{font-size:14px;font-weight:600;margin:0 0 2px}
+.g p{font-size:13px;color:var(--mut);margin:0 0 8px}
+.g.k{background:var(--keyt);border-color:var(--key)}
+.g.d{background:transparent;border-style:dashed}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.c{display:inline-flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--cli);border-radius:4px;padding:3px 7px}
+.c.p{border-left-color:var(--pl)}.c.m{border-left-color:var(--mt)}.c.leak{border-style:dashed;border-left-style:solid}
+.c small{font-size:12px;color:var(--mut);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.dim .c{opacity:.75}
+.hop{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:22px;padding:2px 0 10px}
+.hop .arr{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-start;padding-left:18px;border-left:2px solid var(--mut);margin-left:22px;position:relative;padding-block:8px 6px}
+.hop .arr::after{content:"";position:absolute;left:-7px;bottom:-8px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--mut)}
+.job{font-size:14px;line-height:1.4;max-width:560px}
+.job .nm{display:inline-block;font-weight:600;padding:1px 8px;border-radius:4px;color:#fff;background:var(--cli);margin-right:6px;font-size:13px}
+.job.p .nm{background:var(--pl)}.job.m .nm{background:var(--mt)}
+:root[data-theme=dark] .job.m .nm{color:#0d1430}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .job.m .nm{color:#0d1430}}
+.job span{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px}
+ol{margin:0;padding-left:22px}li{margin-bottom:8px}
+.note{border-left:3px solid var(--pl);padding:4px 0 4px 14px;margin-top:22px}
+.foot{font-size:13px;color:var(--mut);margin-top:24px}
+a{color:inherit}
+@media(max-width:720px){
+.stage,.hop{grid-template-columns:minmax(0,1fr)}
+.lab{border-top:2px solid var(--ink);padding-top:10px}
+.body{border-top:0;padding-top:8px}
+.hop .arr{grid-column:1;margin-left:14px}
+.ws{padding:0 10px 8px}
+}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}}
+</style></head><body>
+
+<div class="band"><div class="wrap">
+<h1>How the simulator's data moves through Databricks</h1>
+<p class="lede"><b>Only the 28 delivered tables leave the laptop.</b> Two jobs do the rest in the workspace: <code>mwsim_pipeline</code> loads bronze and builds silver and the attrition tables in gold, then <code>mwsim_metrics</code> builds the four people metrics in gold that the dashboard reads. Nothing reads bronze except the silver step, and nothing reads silver except the gold builders.</p>
+<div class="legend"><span><i class="sw p"></i>Made by mwsim_pipeline</span><span><i class="sw m"></i>Made by mwsim_metrics</span><span><i class="sw"></i>Made on the laptop</span><span><i class="sw k"></i>Never leaves the laptop</span><span><i class="sw d"></i>Not built yet</span></div>
+
+<div class="flow" role="img" aria-label="Data flows from a laptop build, through a landing volume, into bronze, silver and gold schemas in Databricks, and out to the People metrics dashboard and the attrition models.">
+
+<section class="stage"><div class="lab"><b>Laptop</b><span>repo, uv venv</span></div><div class="body"><div class="groups">
+ <div class="g"><h3>Build</h3><p><code>mwsim build --size dev|full</code></p><div class="chips"><span class="c t">raw/*.parquet<small>28 tables, mess and all</small></span><span class="c t">manifest.json<small>dataset version, row counts</small></span></div></div>
+ <div class="g"><h3>Local pipeline run</h3><p><code>mwsim pipeline --data data/&lt;size&gt;</code>, the same code the workspace runs</p><div class="chips"><span class="c t">silver/, gold/<small>local Parquet</small></span><span class="c t">pipeline.json<small>the 9 counts to check against</small></span></div></div>
+ <div class="g k"><h3>Stays here</h3><p>What an employer would never be sent</p><div class="chips"><span class="c t">truth/<small>answer key</small></span><span class="c t">clean/<small>copy before the mess</small></span><span class="c t">build report</span></div></div>
+ <div class="g"><h3>Attrition models today</h3><p>LR, RF, XGBoost, LightGBM, small NN, trained on the local gold; runs logged to a JSON file</p></div>
+</div></div></section>
+
+<div class="hop"><div class="arr"><div class="job"><span class="nm">laptop CLI</span><code>mwsim databricks upload --laptop-counts</code><br><span>Copies the raw files, a delivery note with their row counts and the laptop's 9 counts with <code>databricks fs cp</code>. Stops before sending anything if <code>pipeline.json</code> is missing.</span></div></div></div>
+
+<div class="ws"><span class="tag">Databricks workspace · catalog <code>mwsim</code> · serverless compute</span>
+
+<section class="stage"><div class="lab"><b>Landing volume</b><span><code>&lt;p&gt;bronze.landing</code></span></div><div class="body"><div class="groups">
+ <div class="g"><h3>One folder per delivery</h3><p><code>/Volumes/mwsim/&lt;p&gt;bronze/landing/&lt;dataset_version&gt;/</code></p><div class="chips"><span class="c t">*.parquet<small>the 28 raw tables</small></span><span class="c t">delivery.json<small>versions, extract date, rows per table</small></span><span class="c t">laptop_pipeline.json<small>the laptop's counts</small></span></div></div>
+</div></div></section>
+
+<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · bronze</span><span>Finds the newest delivery, loads each file as a managed table with comments, fails if any row count differs from the delivery note, and adds a row to <code>silver.load_log</code>.</span></div></div></div>
+
+<section class="stage"><div class="lab"><b>Bronze</b><span><code>&lt;p&gt;bronze</code>: delivered tables and nothing else</span></div><div class="body"><div class="groups" id="bronze"></div></div></section>
+
+<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Silver step: the only reader of bronze. Drops the re-sent duplicates from <code>ps_job</code>, sorts exits by kind, maps departments to divisions and types the reference tables.</span></div></div></div>
+
+<section class="stage"><div class="lab"><b>Silver</b><span><code>&lt;p&gt;silver</code>: all the working-out</span></div><div class="body"><div class="groups" id="silver"></div></div></section>
+
+<div class="hop"><div class="arr">
+ <div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Gold step: one row per person per monthly snapshot, April 2018 to January 2025, from 11 silver tables, then the labels from <code>exits</code>. Logs the run in <code>silver.pipeline_runs</code>.</span></div>
+ <div class="job m"><span class="nm">mwsim_metrics · metrics</span><span>Run after the pipeline job. Eleven SQL files over <code>job_history</code>, <code>exits</code>, <code>department_division</code> and <code>jobcode_type</code>: seven in-between tables to silver, four metrics to gold.</span></div>
+</div></div>
+
+<section class="stage"><div class="lab"><b>Gold</b><span><code>&lt;p&gt;gold</code>: what people and models use</span></div><div class="body"><div class="groups" id="gold"></div></div></section>
+
+<div class="hop"><div class="arr">
+ <div class="job p"><span class="nm">mwsim_pipeline · check</span><span>Fails if the attrition tables are missing or empty, disagree with <code>pipeline_runs</code>, or differ from the laptop's 9 counts.</span></div>
+ <div class="job"><span class="nm">reads gold</span><span>The dashboard's datasets name tables without a schema; the bundle points them at the target's gold.</span></div>
+</div></div>
+
+<section class="stage"><div class="lab"><b>Uses</b><span>reading gold</span></div><div class="body"><div class="groups">
+ <div class="g"><h3>People metrics dashboard</h3><p>AI/BI dashboard on Serverless Starter Warehouse. Pages: headcount and FTE by month; hires and separations; turnover by fiscal year. Filters for job type and division.</p></div>
+ <div class="g d"><h3>Attrition models in the workspace</h3><p>Training on gold features and labels, MLflow tracking and scoring. Next in the plan; models run on the laptop for now.</p></div>
+</div></div></section>
+
+</div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>Dev and demo write to separate schemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>dev</th><th>demo</th></tr></thead>
+<tbody>
+<tr><td data-l="">Build</td><td data-l="dev"><code>data/dev</code></td><td data-l="demo"><code>data/full</code>, about 90 MB of raw files</td></tr>
+<tr><td data-l="">Schemas</td><td data-l="dev"><code>dev_bronze</code>, <code>dev_silver</code>, <code>dev_gold</code></td><td data-l="demo"><code>bronze</code>, <code>silver</code>, <code>gold</code></td></tr>
+<tr><td data-l="">Landing</td><td data-l="dev"><code>/Volumes/mwsim/dev_bronze/landing</code></td><td data-l="demo"><code>/Volumes/mwsim/bronze/landing</code></td></tr>
+<tr><td data-l="">Bundle mode</td><td data-l="dev">development, the default</td><td data-l="demo">production, fixed deploy folder</td></tr>
+<tr><td data-l="">Dashboard</td><td data-l="dev">[dev you] People metrics on <code>dev_gold</code></td><td data-l="demo">People metrics on <code>gold</code></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>A run, in order</h2>
+<ol>
+<li><code>mwsim build</code>, then <code>mwsim pipeline --data</code> on the laptop</li>
+<li><code>mwsim databricks upload --laptop-counts</code> to the landing volume</li>
+<li><code>databricks bundle deploy -t dev|demo</code> (builds the wheel, the jobs and the dashboard)</li>
+<li><code>databricks bundle run mwsim_pipeline</code>: bronze, pipeline, check</li>
+<li><code>databricks bundle run mwsim_metrics</code>, then open the dashboard</li>
+</ol>
+</div>
+</div>
+<div class="wrap">
+<p class="note">This is the layout since December 2026. A workspace deployed before then still has the old <code>metrics</code> schema, <code>bronze.load_log</code> and <code>gold.pipeline_runs</code> until both jobs are redeployed and run, and the drop statements under "Moving a workspace off the old layout" in <a href="databricks.md">databricks.md</a> are run.</p>
+<p class="foot">Every table holds made-up data in a PeopleSoft-shaped layout. Drawn by hand from <code>databricks.yml</code>, <code>resources/</code>, <code>src/mwsim/databricks.py</code>, <code>src/mwsim/pipeline/tables.yaml</code> and <code>src/mwsim/metrics/</code>; update it when they change. How to run it: <a href="databricks.md">databricks.md</a>.</p>
+</div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=([n,s],k)=>`<span class="c t ${k||''}">${esc(n)}${s?`<small>${esc(s)}</small>`:''}</span>`;
+const group=g=>`<div class="g ${g.cls||''}"><h3>${esc(g.h)}</h3><p>${g.p}</p><div class="chips">${g.t.map(t=>chip(t,g.k)).join('')}</div></div>`;
+const bronze=[
+ {h:'Read by the pipeline (10)',p:'Feed silver',k:'p',t:[['ps_job'],['ps_per_org_asgn'],['ps_ep_appr'],['ps_training'],['mw_work_mode'],['ps_jobcode_tbl'],['mw_jobcode_attr'],['ps_sal_grade_tbl'],['mw_market_pay'],['pstreenode']]},
+ {h:'Planted leaks (2)',p:'Loaded, never read; the traps are the point',k:'p leak',t:[['ps_leave_accrual','vacation paid out on the last day'],['ps_health_benefit','coverage ends before the exit row']]},
+ {h:'Delivered, not read (16)',p:'Personal data, today-only values, code tables',k:'p',cls:'dim',t:[['ps_person'],['ps_names'],['ps_pers_data_effdt'],['ps_divers_ethnic'],['ps_personal_data'],['ps_per_org_inst'],['ps_employment'],['ps_dept_tbl'],['ps_location_tbl'],['ps_job_family_tbl'],['ps_sal_plan_tbl'],['ps_action_tbl'],['ps_actn_reason_tbl'],['ps_ethnic_grp_tbl'],['pstreedefn'],['psxlatitem']]}
+];
+const silver=[
+ {h:'Cleaned from the extract',p:'Pipeline, silver step',k:'p',t:[['job_history','from ps_job, duplicates dropped'],['exits','from job_history, with EXIT_KIND'],['department_division','from pstreenode']]},
+ {h:'Typed reference tables',p:'Pipeline, silver step',k:'p',t:[['jobcode','ps_jobcode_tbl'],['jobcode_type','mw_jobcode_attr'],['pay_grade','ps_sal_grade_tbl'],['market_pay','mw_market_pay'],['seniority','ps_per_org_asgn'],['reviews','ps_ep_appr'],['training','ps_training'],['work_mode','mw_work_mode']]},
+ {h:'Metrics in-between',p:'mwsim_metrics, SQL files 01 to 07',k:'m',t:[['month_ends'],['appointment_spans'],['job_type_spans'],['division_spans'],['person_month'],['hires','one row per person who joined'],['separations','one row per person who left']]},
+ {h:'Scratch and logs',p:'Bookkeeping nobody consumes',k:'p',t:[['work_person_state','gold step, dropped after'],['work_population','gold step, dropped after'],['load_log','bronze task, one row per load'],['pipeline_runs','pipeline task, counts per run']]}
+];
+const gold=[
+ {h:'Attrition model tables',p:'Pipeline, gold step',k:'p',t:[['attrition_features','staff × monthly snapshot, SCORED flag'],['attrition_labels','quit within 6 and 12 months, LEFT_OUT flag']]},
+ {h:'People metrics',p:'mwsim_metrics, SQL files 10 to 13; the dashboard reads these',k:'m',t:[['headcount_month','headcount and FTE'],['hires_month'],['separations_month','by kind of exit'],['turnover_year','by fiscal year, with ALL rows']]}
+];
+for(const [id,gs] of [['bronze',bronze],['silver',silver],['gold',gold]])document.getElementById(id).innerHTML=gs.map(group).join('');
+}
+</script>
+</body></html>
