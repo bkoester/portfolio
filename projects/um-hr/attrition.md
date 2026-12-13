@@ -235,7 +235,9 @@ Three pages from the simulator repo, each one file that opens in a browser with 
 
 - [midwestern-state-hr-simulator](https://github.com/bkoester/midwestern-state-hr-simulator) (private):
   the simulator, the build checks and report, the gap register, the PySpark pipeline, the models and their
-  method report, and a generated data dictionary of every table, column and trap
+  method report, and a generated data dictionary of every table, column and trap. The pipeline code is laid out the
+  way the data moves: a folder each for bronze, silver and gold, and the Databricks code split by where it
+  runs, the upload on the laptop and one module per job task in the workspace
 
 ## What I'd do differently
 
