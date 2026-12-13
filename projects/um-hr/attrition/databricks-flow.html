@@ -55,13 +55,13 @@ code,.t{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywh
 :root[data-theme=dark] .job.m .nm{color:#0d1430}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .job.m .nm{color:#0d1430}}
 .job span{color:var(--mut)}
+.job .code{display:block;margin-top:2px;font-size:12px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;border-bottom:2px solid var(--ink)}
 .scroll{overflow-x:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px}
 ol{margin:0;padding-left:22px}li{margin-bottom:8px}
-.note{border-left:3px solid var(--pl);padding:4px 0 4px 14px;margin-top:22px}
 .foot{font-size:13px;color:var(--mut);margin-top:24px}
 a{color:inherit}
 @media(max-width:720px){
@@ -88,7 +88,7 @@ a{color:inherit}
  <div class="g"><h3>Attrition models today</h3><p>LR, RF, XGBoost, LightGBM, small NN, trained on the local gold; runs logged to a JSON file</p></div>
 </div></div></section>
 
-<div class="hop"><div class="arr"><div class="job"><span class="nm">laptop CLI</span><code>mwsim databricks upload --laptop-counts</code><br><span>Copies the raw files, a delivery note with their row counts and the laptop's 9 counts with <code>databricks fs cp</code>. Stops before sending anything if <code>pipeline.json</code> is missing.</span></div></div></div>
+<div class="hop"><div class="arr"><div class="job"><span class="nm">laptop CLI</span><code>mwsim databricks upload --laptop-counts</code><br><span>Copies the raw files, a delivery note with their row counts and the laptop's 9 counts with <code>databricks fs cp</code>. Stops before sending anything if <code>pipeline.json</code> is missing.</span> <span class="code">Code: <code>laptop/deliver.py</code>.</span></div></div></div>
 
 <div class="ws"><span class="tag">Databricks workspace · catalog <code>mwsim</code> · serverless compute</span>
 
@@ -96,23 +96,23 @@ a{color:inherit}
  <div class="g"><h3>One folder per delivery</h3><p><code>/Volumes/mwsim/&lt;p&gt;bronze/landing/&lt;dataset_version&gt;/</code></p><div class="chips"><span class="c t">*.parquet<small>the 28 raw tables</small></span><span class="c t">delivery.json<small>versions, extract date, rows per table</small></span><span class="c t">laptop_pipeline.json<small>the laptop's counts</small></span></div></div>
 </div></div></section>
 
-<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · bronze</span><span>Finds the newest delivery, loads each file as a managed table with comments, fails if any row count differs from the delivery note, and adds a row to <code>silver.load_log</code>.</span></div></div></div>
+<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · bronze</span><span>Finds the newest delivery, checks each file's columns and types against the schema file before writing anything, loads each file as a managed table with comments, fails if any row count differs from the delivery note, and adds a row to <code>silver.load_log</code>.</span> <span class="code">Code: <code>workspace/bronze.py</code> runs <code>bronze/load.py</code> and <code>bronze/contract.py</code>.</span></div></div></div>
 
 <section class="stage"><div class="lab"><b>Bronze</b><span><code>&lt;p&gt;bronze</code>: delivered tables and nothing else</span></div><div class="body"><div class="groups" id="bronze"></div></div></section>
 
-<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Silver step: the only reader of bronze. Drops the re-sent duplicates from <code>ps_job</code>, sorts exits by kind, maps departments to divisions and types the reference tables.</span></div></div></div>
+<div class="hop"><div class="arr"><div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Silver step: the only reader of bronze. Drops the re-sent duplicates from <code>ps_job</code>, sorts exits by kind, maps departments to divisions and types the reference tables.</span> <span class="code">Code: <code>workspace/pipeline.py</code> runs <code>silver/</code>.</span></div></div></div>
 
 <section class="stage"><div class="lab"><b>Silver</b><span><code>&lt;p&gt;silver</code>: all the working-out</span></div><div class="body"><div class="groups" id="silver"></div></div></section>
 
 <div class="hop"><div class="arr">
- <div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Gold step: one row per person per monthly snapshot, April 2018 to January 2025, from 11 silver tables, then the labels from <code>exits</code>. Logs the run in <code>silver.pipeline_runs</code>.</span></div>
- <div class="job m"><span class="nm">mwsim_metrics · metrics</span><span>Run after the pipeline job. Eleven SQL files over <code>job_history</code>, <code>exits</code>, <code>department_division</code> and <code>jobcode_type</code>: seven in-between tables to silver, four metrics to gold.</span></div>
+ <div class="job p"><span class="nm">mwsim_pipeline · pipeline</span><span>Gold step: one row per person per monthly snapshot, April 2018 to January 2025, from 11 silver tables, then the labels from <code>exits</code>. Logs the run in <code>silver.pipeline_runs</code>.</span> <span class="code">Code: <code>gold/features.py</code> and <code>gold/attrition.py</code>.</span></div>
+ <div class="job m"><span class="nm">mwsim_metrics · metrics</span><span>Run after the pipeline job. Eleven SQL files over <code>job_history</code>, <code>exits</code>, <code>department_division</code> and <code>jobcode_type</code>: seven in-between tables to silver, four metrics to gold.</span> <span class="code">Code: <code>workspace/metrics.py</code> runs <code>silver/sql/</code> then <code>gold/sql/</code>.</span></div>
 </div></div>
 
 <section class="stage"><div class="lab"><b>Gold</b><span><code>&lt;p&gt;gold</code>: what people and models use</span></div><div class="body"><div class="groups" id="gold"></div></div></section>
 
 <div class="hop"><div class="arr">
- <div class="job p"><span class="nm">mwsim_pipeline · check</span><span>Fails if the attrition tables are missing or empty, disagree with <code>pipeline_runs</code>, or differ from the laptop's 9 counts.</span></div>
+ <div class="job p"><span class="nm">mwsim_pipeline · check</span><span>Fails if the attrition tables are missing or empty, disagree with <code>pipeline_runs</code>, or differ from the laptop's 9 counts.</span> <span class="code">Code: <code>workspace/check.py</code>.</span></div>
  <div class="job"><span class="nm">reads gold</span><span>The dashboard's datasets name tables without a schema; the bundle points them at the target's gold.</span></div>
 </div></div>
 
@@ -150,8 +150,7 @@ a{color:inherit}
 </div>
 </div>
 <div class="wrap">
-<p class="note">This is the layout since December 2026. A workspace deployed before then still has the old <code>metrics</code> schema, <code>bronze.load_log</code> and <code>gold.pipeline_runs</code> until both jobs are redeployed and run, and the drop statements under "Moving a workspace off the old layout" in <a href="databricks.md">databricks.md</a> are run.</p>
-<p class="foot">Every table holds made-up data in a PeopleSoft-shaped layout. Drawn by hand from <code>databricks.yml</code>, <code>resources/</code>, <code>src/mwsim/databricks.py</code>, <code>src/mwsim/pipeline/tables.yaml</code> and <code>src/mwsim/metrics/</code>; update it when they change. How to run it: <a href="databricks.md">databricks.md</a>.</p>
+<p class="foot">Every table holds made-up data in a PeopleSoft-shaped layout. Drawn by hand from <code>databricks.yml</code>, <code>resources/</code>, <code>src/mwsim/laptop/</code>, <code>src/mwsim/workspace/</code>, <code>src/mwsim/bronze/</code>, <code>src/mwsim/silver/</code>, <code>src/mwsim/gold/</code> and <code>src/mwsim/pipeline/tables.yaml</code>; update it when they change. The code paths in the boxes are under <code>src/mwsim/</code>. How to run it: <a href="databricks.md">databricks.md</a>.</p>
 </div></div>
 
 <script>
