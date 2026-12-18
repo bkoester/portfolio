@@ -6,7 +6,7 @@ publish: false
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads the draft; the Databricks section goes in when the workspace run lands
+next: Ben reads the draft and adds the Databricks screenshots
 ---
 
 # Midwestern State HR simulator
@@ -15,10 +15,10 @@ Can an attrition model be built, tested and shown in public without a single rea
 university that doesn't exist. Midwestern State is a workforce of 40,000 simulated month by month, with five
 planted causes of quitting and an answer key. Its HR extract follows the standard PeopleSoft HCM layout, is
 messy on purpose and is full of leakage traps. A PySpark pipeline turns it into monthly snapshots, and models
-predict who quits within six and twelve months. The causes are few and modest on purpose, so there is little
-to find beyond length of service. On 2024, LightGBM ranks who quits within a year at an AUC of 0.76, against
-0.73 for ranking by length of service and 0.76 for ranking by each person's true monthly quit rate from the
-answer key.
+predict who quits within six and twelve months, on a laptop and again in a Databricks workspace, where the
+training is logged to MLflow and the best model scores the next year's workforce. On 2024, LightGBM ranks who
+quits within a year at an AUC of 0.787, against 0.738 for ranking by length of service and 0.785 for ranking
+by each person's true monthly quit rate from the answer key.
 
 ## The problem
 
@@ -87,14 +87,15 @@ staff member's chance of quitting in a month is a base rate times five planted c
 | --- | --- | --- |
 | 1 | Length of service | Highest in the first two years, falling after, on OPM's federal curve |
 | 2 | The outside job market | A dip in 2020, a peak in 2022 |
-| 3 | Pay below market for the job code | Twice the chance when pay is under 93% of market, in the first five years of service |
-| 4 | New manager | Twice the chance for twelve months after a change of manager |
-| 5 | Passed over | Twice the chance when rated 4 or 5 and two years or more in the same grade |
+| 3 | Pay below market for the job code | Three times the chance when pay is under 93% of market, in the first five years of service |
+| 4 | New manager | Three times the chance for twelve months after a change of manager |
+| 5 | Passed over | Three times the chance when rated 4 or 5 and two years or more in the same grade |
 
 Regular staff quit about 14% a year, and only the job market moves that rate from year to year. So length of
-service and the last three causes decide who quits, and the market decides how many. The doubling is a round
-guess, the same for each cause and never tuned against a model; published turnover studies could replace it.
-How often each cause applies is not set: it falls out of the simulated pay, managers and promotions.
+service and the last three causes decide who quits, and the market decides how many. The tripling is a
+guess, the same for each cause, chosen so a model has something to find beyond length of service (see How it
+got here); published turnover studies could replace it. How often each cause applies is not set: it falls out
+of the simulated pay, managers and promotions.
 
 Earlier versions planted twelve causes, and the models found them at AUCs of 0.80 to 0.85. Checked against
 the answer key, four of the twelve did nearly all the work, and the outcome rested on dozens of guessed
@@ -117,8 +118,8 @@ new manager, passed over) are also rebuilt from the delivered tables alone and m
 every person-month, which shows that a pipeline can see them.
 
 A fault the checks find goes into a gap register, is fixed in the rule that caused it, and the whole workforce
-is rebuilt. Finished tables are never patched. 45 faults are logged so far, 41 of them closed. The same
-settings and seed always give the same tables, and 282 tests hold the rules in place.
+is rebuilt. Finished tables are never patched. 47 faults are logged so far, 43 of them closed. The same
+settings and seed always give the same tables, and 318 tests hold the rules in place.
 
 ### Mess and leakage traps, on purpose
 
@@ -147,41 +148,45 @@ ten counts of what changed between snapshot dates. A test deletes every row keye
 checks that the features don't move.
 
 The label is a resignation taking effect within six or twelve months. Someone whose resignation is already
-keyed on the date is not scored (15,848 rows). With hindsight in the labels only, two more kinds are left out:
-people already gone whose exit was keyed late (488 rows), and managers who handed on their team and resign
-soon after (163). The ID, names, group, gender, age, leave balances and the benefits table are never features.
+keyed on the date is not scored (15,948 rows). With hindsight in the labels only, two more kinds are left out:
+people already gone whose exit was keyed late (466 rows), and managers who handed on their team and resign
+soon after (202). The ID, names, group, gender, age, leave balances and the benefits table are never features.
 
 ### Models, trained by time
 
 Five families: logistic regression, random forest, XGBoost, LightGBM and a small neural network. Rows are split
 by date only. Each round trains on quarterly snapshots from January 2019 whose outcome was known before the
-test year began. Three practice years, 2021 to 2023, choose each family's settings from a seeded random search
-of 8 to 20 trials, by average AUC. Each family is then trained once more and scored once on 2024 (on the current build only the
-starting settings have been run so far; see Results): about
-108,000 rows, of whom 5.8% quit within six months and 10.9% within twelve.
+test year began. Three practice years, 2021 to 2023, are for choosing each family's settings, by average AUC,
+from a seeded random search. Each family is then trained once more and scored once on 2024: about 108,000
+rows, of whom 6.0% quit within six months and 11.1% within twelve.
 
 Two untrained rankings are scored on the same rows for reference: shortest service first, and the oracle,
 which ranks by each person's true quit rate that month from the answer key.
 
 ## Results
 
-Full build of schema 0.14.0 on one seed, 2024 scored once. Two families, logistic regression and LightGBM,
-were trained at their starting settings, one trial each; the full search over all five families has not been
-run on this build yet. No intervals were worked out, so a gap of a few thousandths between two models means
-nothing.
+Full build of schema 0.14.0 on one seed, 2024 scored once. All five families were trained at their hand-set
+starting settings, one trial each; the search over their ranges has not been run on this build. No intervals
+were worked out; resampling the 2024 rows of an earlier full build put the noise at about 0.002 to 0.003, so
+a gap of a few thousandths between two models means nothing.
 
 | Ranking | Within 6 months | Within 12 months |
 | --- | --- | --- |
-| Shortest service first (untrained) | 0.729 | 0.734 |
-| Logistic regression | 0.742 | 0.746 |
-| LightGBM | 0.759 | 0.757 |
-| Oracle: each person's true quit rate that month | 0.765 | 0.760 |
+| Shortest service first (untrained) | 0.732 | 0.738 |
+| Logistic regression | 0.763 | 0.764 |
+| Small neural network | 0.770 | 0.769 |
+| Random forest | 0.784 | 0.783 |
+| XGBoost | 0.788 | 0.786 |
+| LightGBM | 0.788 | 0.787 |
+| Oracle: each person's true quit rate that month | 0.793 | 0.785 |
 
-- The oracle sits only about 0.03 above shortest service first. That is the planted signal beyond length of service,
-  kept small on purpose.
-- LightGBM comes within 0.006 of the oracle at both horizons, so it finds nearly all there is to find.
-  Logistic regression finds less than half of it.
-- The ten counts of what changed between snapshot dates add under 0.001 to LightGBM and under 0.01 to
+- The oracle sits about 0.05 to 0.06 above shortest service first. That is the planted signal beyond length
+  of service.
+- The two boosted-tree families come within 0.005 of the oracle at six months and level with it at twelve.
+  The oracle is a reference and not a ceiling: it ranks by one month's quit rate, while the question covers
+  the whole horizon, and a model can learn that a cause is about to run out.
+- Logistic regression finds about half of what is there to find; the random forest most of it.
+- The ten counts of what changed between snapshot dates add about 0.001 to the tree models and up to 0.008 to
   logistic regression.
 
 **What the traps are worth.** Each family was trained a third time on a careless view: the left-out rows scored
@@ -190,12 +195,15 @@ This measures the leak; it is not a model to use.
 
 | Model | 6 months, guarded | 6 months, careless | 12 months, guarded | 12 months, careless |
 | --- | --- | --- | --- | --- |
-| Logistic regression | 0.742 | 0.764 | 0.746 | 0.755 |
-| LightGBM | 0.759 | 0.783 | 0.757 | 0.768 |
+| Logistic regression | 0.763 | 0.780 | 0.764 | 0.772 |
+| Random forest | 0.784 | 0.798 | 0.783 | 0.787 |
+| XGBoost | 0.788 | 0.806 | 0.786 | 0.793 |
+| LightGBM | 0.788 | 0.806 | 0.787 | 0.794 |
+| Small neural network | 0.770 | 0.790 | 0.769 | 0.779 |
 
-The traps add about 0.02 at six months and 0.01 at twelve. At six months that is nearly as much as everything
-LightGBM finds beyond length of service. A leak this size looks like a modest, believable improvement, and only
-the answer key says it isn't one.
+The traps add 0.014 to 0.021 at six months and 0.004 to 0.010 at twelve, and lift the boosted trees above the
+oracle at six months. A leak this size looks like a modest, believable improvement, and only the answer key
+says it isn't one.
 
 **How it got here.** At the first assumed sizes the causes were too small to stand out from length of service:
 every model scored between 0.690 and 0.697 AUC at twelve months. The causes were then enlarged, aiming the
@@ -212,21 +220,53 @@ search gave:
 
 with shortest service first at 0.719 and the oracle at 0.857 and 0.829. That showed the pipeline recovers a
 signal planted at a chosen strength, and nothing about real attrition. So in December 2026 the causes were cut
-back to the five above, with one round guess for their size, and no setting has been tuned toward a score since.
+back to the five above, each doubling the chance of quitting.
 
-**Not done yet:** the full model search on this build, an audit of the models by group (the build recovers the
-planted promotion gap from who was promoted, 0.83 of everyone else's rate on this seed, but no model has been
-audited for it), calibration of the predicted chances, other seeds, and runs with the leak fields put back or a
-random split for comparison.
+At double, the oracle sat only about 0.03 above shortest service first, and LightGBM at 0.757 against 0.734
+at twelve months: too little to show what a model adds. To see what bigger effects would take, the three
+causes beyond service were set to two, three and four times the chance on full builds, and each time the
+models were trained and scored. LightGBM's lead over shortest service first at twelve months was about 0.02,
+0.05 and 0.07. Three times was picked (2026-12-17) as a lead a model can clearly show, still short of the
+twelve-cause build, and the base rate was set again so regular staff still quit about 14% a year. That is the
+one size chosen by looking at model scores, and it was chosen for a visible gap, not a target AUC.
+
+**Not done yet:** the search over each family's settings on this build, an audit of the models by group (the
+build recovers the planted promotion gap from who was promoted, 0.84 of everyone else's rate on this seed, but
+no model has been audited for it), calibration of the predicted chances, other seeds, and runs with the leak
+fields put back or a random split for comparison.
 
 ## Databricks
 
-<!-- Ben: this section is a placeholder. Add it as the Databricks work lands: the raw tables uploaded to a
-Free Edition workspace, bronze, silver and gold built there by a bundle job, MLflow runs for each family and
-horizon, the champion model, scores written back to a table, and whether the workspace run matches the laptop
-run row for row. Screenshots per the simulator's databricks-plan.md section 8. -->
+The same pipeline and models also run in a Databricks Free Edition workspace, as a team would work from an HR
+extract it was sent. Only what a vendor would deliver goes up: the 28 raw tables and a delivery note with
+their row counts, plus the laptop's own counts and model scores to check the workspace against. The answer
+key, the clean copy and the build report never leave the laptop.
 
-*To come: the same pipeline and models running in a Databricks workspace, with every run tracked in MLflow.*
+A Databricks bundle deploys three jobs on serverless compute, to a dev target with its own schemas and to a
+demo target that runs the full build:
+
+- **mwsim_pipeline**, one task per layer. Bronze checks each delivered file's columns and types before
+  loading it and fails on any row count that differs from the delivery note. Silver and gold run the same
+  code as the laptop, and a last task fails if gold doesn't match the laptop's counts.
+- **mwsim_train** trains the five families on gold with the laptop's model code, seed and pinned library
+  versions, one trial each. Every fit is an MLflow run, tagged with the build, seed and versions. For each
+  horizon the family with the best practice-year AUC is registered in Unity Catalog as the champion. A
+  second task compares every AUC with the laptop's and fails on a gap over 0.001, or over 0.015 for XGBoost,
+  whose arithmetic differs between the laptop (a Mac) and the workspace's Linux machines.
+- **mwsim_score** loads each champion and scores the first snapshot after the test year, January 2025, which
+  no model was trained or tested on. It writes each person's chance of quitting and risk decile, and a
+  summary by division with the quits expected and, once they happen, the quits that did. The division
+  summary is the table to read: the scores are for finding causes across groups, not for ranking people.
+
+A dashboard of headcount, hires, separations and turnover reads the same gold layer.
+
+On the full build (2026-12-18), the workspace's training matched the laptop's: every AUC within 0.0002,
+and XGBoost's within 0.0008. The champions were XGBoost at six months, level with LightGBM on practice AUC to
+three decimals, and LightGBM at twelve. They scored 27,260 people.
+
+<!-- Ben: screenshots to add here, as relative image links (the site sync copies them): the MLflow
+experiment with the parent runs side by side, the two registered models with their champion alias in
+Catalog Explorer, the mwsim_train run's compare output, and the People metrics dashboard. -->
 
 ## Pages
 
@@ -235,7 +275,8 @@ Three pages from the simulator repo, each one file that opens in a browser with 
 - [Calibration](attrition/calibration.html): the exit curves built from OPM's public federal workforce data,
   and the public turnover and tenure figures the simulator's settings are checked against.
 - [Data flow in Databricks](attrition/databricks-flow.html): a flowchart of where the tables go in the
-  workspace, from the delivered extract through bronze, silver and gold to the models and the dashboard.
+  workspace, from the delivered extract through bronze, silver and gold to the training and scoring jobs,
+  the registered models and the dashboard.
 - [Data dictionary](attrition/data-dictionary.html): every table the build and the pipeline write, each
   column, which tables the pipeline reads and where the traps are, with a box to find a table or column.
 
@@ -273,10 +314,12 @@ simulator and its models; keep it that way.
 - [ ] Ben reads the draft
 - [x] "What I'd do differently" in Ben's words (Ben, 2026-12-08)
 - [x] The repo stays private (Ben, 2026-12-06). The site shows its name without a link
-- [ ] Run the full model search on a schema 0.14.0 build, rebuild the model report and take every number from
-      it. The current AUCs are two families at their starting settings, one trial each; the five-family tables
-      are from the twelve-cause build (simulator PR 15)
-- [ ] The Databricks section
+- [x] Model report rebuilt on the full 0.14.0 build with the tripled causes, all five families at one trial
+      each, and every number here taken from it (simulator PR 48, 2026-12-18). The search over settings is
+      still not run; say whether that has to happen before publishing
+- [x] The Databricks section, from the full-size workspace run (2026-12-18)
+- [ ] Databricks screenshots (see the note in that section)
+- [ ] The site sync copies the three pages (site PR 7); merge it before the first sync
 - [ ] This file sits in the um-hr bucket, which the site labels "Public parallel". Keep it there, or move it
 - [ ] Optional: the build's report page or the model report's tables as images
 
@@ -322,4 +365,5 @@ Limits that shape the plan:
 - [x] Case study drafted (2026-12-06)
 - [x] Cut back to five planted causes, schema 0.14.0 (2026-12-10)
 - [x] Pipeline code laid out by layer and by where it runs (2026-12-13)
-- [ ] Databricks version
+- [x] Causes beyond service tripled (2026-12-17)
+- [x] Databricks version: pipeline, MLflow training and scoring, full size (2026-12-18)
