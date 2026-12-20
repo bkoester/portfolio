@@ -6,7 +6,7 @@ publish: false
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads the draft and adds the Databricks screenshots
+next: Ben reads the draft
 ---
 
 # Midwestern State HR simulator
@@ -272,9 +272,30 @@ On the full build (2026-12-18), the workspace's training matched the laptop's: e
 and XGBoost's within 0.0008. The champions were XGBoost at six months, level with LightGBM on practice AUC to
 three decimals, and LightGBM at twelve. They scored 27,260 people.
 
-<!-- Ben: screenshots to add here, as relative image links (the site sync copies them): the MLflow
-experiment with the parent runs side by side, the two registered models with their champion alias in
-Catalog Explorer, the mwsim_train run's compare output, and the People metrics dashboard. -->
+![The MLflow experiment for the full-size run: each family and horizon is a parent run holding one run per practice year and a final run, with its AUC; the final runs carry the logged model](attrition/databricks-1-mlflow-runs.png)
+
+The MLflow experiment from the full-size run: a parent run for each family and horizon, holding a run for each
+practice year and the final run scored on 2024. Fifty runs in all, one per family, round and horizon, since
+nothing was tuned. The final run's model is the one that can be registered.
+
+![A bar chart comparing the twelve-month final runs by AUC: LightGBM, XGBoost and the random forest close together near 0.79, logistic regression lower](attrition/databricks-2-mlflow-compare.png)
+
+The twelve-month final runs side by side in MLflow, by AUC on 2024.
+
+![The People metrics dashboard: headcount at each month end from 2018 to 2025 for staff, faculty and temporary appointments](attrition/databricks-3-dashboard-headcount.png)
+
+![The same dashboard further down: FTE at each month end, and headcount by division at the latest month end](attrition/databricks-4-dashboard-fte-division.png)
+
+The People metrics dashboard, reading the gold layer: headcount and FTE at each month end, and headcount by
+division.
+
+![The registered model attrition_12m, version 1, in the gold schema: LightGBM, with its 2024 AUC of 0.7866 on 108,308 rows and its settings](attrition/databricks-5-model-12m.png)
+
+![The registered model attrition_6m, version 1, in the gold schema: XGBoost, with its 2024 AUC of 0.7885 on 108,308 rows and its settings](attrition/databricks-6-model-6m.png)
+
+The two champions as registered in Unity Catalog, beside the gold tables they were trained on: LightGBM at
+twelve months and XGBoost at six. Each version carries the metrics and settings of the MLflow run it came
+from; the settings shown are the hand-set ones, unchanged.
 
 ## Pages
 
@@ -326,7 +347,7 @@ simulator and its models; keep it that way.
       each, and every number here taken from it (simulator PR 48, 2026-12-18). The search over settings is
       still not run; say whether that has to happen before publishing
 - [x] The Databricks section, from the full-size workspace run (2026-12-18)
-- [ ] Databricks screenshots (see the note in that section)
+- [x] Databricks screenshots: MLflow runs, the compare chart, the two registered champions and the dashboard (Ben, 2026-12-20)
 - [x] The site sync copies the three pages (site PR 7, merged 2026-12-20)
 - [x] Say plainly that no model was tuned, in the intro, Results and the Databricks section (Ben, 2026-12-20)
 - [ ] This file sits in the um-hr bucket, which the site labels "Public parallel". Keep it there, or move it
