@@ -6,7 +6,7 @@ publish: false
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads the draft and adds a shot of a registered model in gold
+next: Ben reads the draft
 ---
 
 # Midwestern State HR simulator
@@ -289,8 +289,13 @@ The twelve-month final runs side by side in MLflow, by AUC on 2024.
 The People metrics dashboard, reading the gold layer: headcount and FTE at each month end, and headcount by
 division.
 
-<!-- Ben: still to add, a shot of mwsim > gold > Models > attrition_6m or attrition_12m showing the champion
-alias from the full-size run. The two you took were of dev_gold (random forest, 2,722 rows). -->
+![The registered model attrition_12m, version 1, in the gold schema: LightGBM, with its 2024 AUC of 0.7866 on 108,308 rows and its settings](attrition/databricks-5-model-12m.png)
+
+![The registered model attrition_6m, version 1, in the gold schema: XGBoost, with its 2024 AUC of 0.7885 on 108,308 rows and its settings](attrition/databricks-6-model-6m.png)
+
+The two champions as registered in Unity Catalog, beside the gold tables they were trained on: LightGBM at
+twelve months and XGBoost at six. Each version carries the metrics and settings of the MLflow run it came
+from; the settings shown are the hand-set ones, unchanged.
 
 ## Pages
 
@@ -342,8 +347,7 @@ simulator and its models; keep it that way.
       each, and every number here taken from it (simulator PR 48, 2026-12-18). The search over settings is
       still not run; say whether that has to happen before publishing
 - [x] The Databricks section, from the full-size workspace run (2026-12-18)
-- [x] Databricks screenshots: MLflow runs, the compare chart and the dashboard (Ben, 2026-12-20)
-- [ ] A screenshot of a registered model in gold with its champion alias (see the note in that section)
+- [x] Databricks screenshots: MLflow runs, the compare chart, the two registered champions and the dashboard (Ben, 2026-12-20)
 - [x] The site sync copies the three pages (site PR 7, merged 2026-12-20)
 - [x] Say plainly that no model was tuned, in the intro, Results and the Databricks section (Ben, 2026-12-20)
 - [ ] This file sits in the um-hr bucket, which the site labels "Public parallel". Keep it there, or move it
