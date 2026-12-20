@@ -18,7 +18,8 @@ messy on purpose and is full of leakage traps. A PySpark pipeline turns it into 
 predict who quits within six and twelve months, on a laptop and again in a Databricks workspace, where the
 training is logged to MLflow and the best model scores the next year's workforce. On 2024, LightGBM ranks who
 quits within a year at an AUC of 0.787, against 0.738 for ranking by length of service and 0.785 for ranking
-by each person's true monthly quit rate from the answer key.
+by each person's true monthly quit rate from the answer key. No model was tuned: each family ran with one fixed
+set of settings chosen by hand.
 
 ## The problem
 
@@ -156,8 +157,9 @@ soon after (202). The ID, names, group, gender, age, leave balances and the bene
 
 Five families: logistic regression, random forest, XGBoost, LightGBM and a small neural network. Rows are split
 by date only. Each round trains on quarterly snapshots from January 2019 whose outcome was known before the
-test year began. Three practice years, 2021 to 2023, are for choosing each family's settings, by average AUC,
-from a seeded random search. Each family is then trained once more and scored once on 2024: about 108,000
+test year began. Three practice years, 2021 to 2023, are where a seeded random search would choose each
+family's settings by average AUC. That search was not run for the numbers here, so the practice years only
+compare the five families. Each family is then trained once more and scored once on 2024: about 108,000
 rows, of whom 6.0% quit within six months and 11.1% within twelve.
 
 Two untrained rankings are scored on the same rows for reference: shortest service first, and the oracle,
@@ -165,8 +167,12 @@ which ranks by each person's true quit rate that month from the answer key.
 
 ## Results
 
-Full build of schema 0.14.0 on one seed, 2024 scored once. All five families were trained at their hand-set
-starting settings, one trial each; the search over their ranges has not been run on this build. No intervals
+Full build of schema 0.14.0 on one seed, 2024 scored once.
+
+**No hyperparameters were tuned.** Each family was trained with one fixed set of settings, set by hand: the
+random forest, for example, has 200 trees at depth 10 with at least 50 people in a leaf. That holds on the
+laptop and in the Databricks workspace alike. The search over each family's settings was not run on this
+build, so these are untuned models, and tuning could raise their scores a little. No intervals
 were worked out; resampling the 2024 rows of an earlier full build put the noise at about 0.002 to 0.003, so
 a gap of a few thousandths between two models means nothing.
 
@@ -249,8 +255,10 @@ demo target that runs the full build:
   loading it and fails on any row count that differs from the delivery note. Silver and gold run the same
   code as the laptop, and a last task fails if gold doesn't match the laptop's counts.
 - **mwsim_train** trains the five families on gold with the laptop's model code, seed and pinned library
-  versions, one trial each. Every fit is an MLflow run, tagged with the build, seed and versions. For each
-  horizon the family with the best practice-year AUC is registered in Unity Catalog as the champion. A
+  versions. Each family is fitted with its one fixed set of settings, with no tuning, so the experiment holds
+  one run per family, round and horizon. Every fit is an MLflow run, tagged with the build, seed and
+  versions. For each horizon the family with the best practice-year AUC is registered in Unity Catalog as
+  the champion: the practice years choose the family, not its settings. A
   second task compares every AUC with the laptop's and fails on a gap over 0.001, or over 0.015 for XGBoost,
   whose arithmetic differs between the laptop (a Mac) and the workspace's Linux machines.
 - **mwsim_score** loads each champion and scores the first snapshot after the test year, January 2025, which
@@ -319,7 +327,8 @@ simulator and its models; keep it that way.
       still not run; say whether that has to happen before publishing
 - [x] The Databricks section, from the full-size workspace run (2026-12-18)
 - [ ] Databricks screenshots (see the note in that section)
-- [ ] The site sync copies the three pages (site PR 7); merge it before the first sync
+- [x] The site sync copies the three pages (site PR 7, merged 2026-12-20)
+- [x] Say plainly that no model was tuned, in the intro, Results and the Databricks section (Ben, 2026-12-20)
 - [ ] This file sits in the um-hr bucket, which the site labels "Public parallel". Keep it there, or move it
 - [ ] Optional: the build's report page or the model report's tables as images
 
