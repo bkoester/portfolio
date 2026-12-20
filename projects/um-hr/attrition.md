@@ -1,12 +1,13 @@
 ---
 title: Midwestern State HR simulator
 bucket: um-hr
-status: in-progress
-publish: false
+status: done
+publish: true
+site_order: 20
 visibility: description-only
 repos: [midwestern-state-hr-simulator]
 papers: []
-next: Ben reads the draft
+next: On the site once Ben merges the site pull request; Ben reads it there
 ---
 
 # Midwestern State HR simulator
@@ -340,17 +341,17 @@ simulator and its models; keep it that way.
 
 ### Before this goes on the site
 
-- [ ] Ben reads the draft
+- [ ] Ben reads it, on the site (Ben chose to publish first and read it there, 2026-12-20)
 - [x] "What I'd do differently" in Ben's words (Ben, 2026-12-08)
 - [x] The repo stays private (Ben, 2026-12-06). The site shows its name without a link
 - [x] Model report rebuilt on the full 0.14.0 build with the tripled causes, all five families at one trial
       each, and every number here taken from it (simulator PR 48, 2026-12-18). The search over settings is
-      still not run; say whether that has to happen before publishing
+      still not run; published without it, and the write-up says so (2026-12-20)
 - [x] The Databricks section, from the full-size workspace run (2026-12-18)
 - [x] Databricks screenshots: MLflow runs, the compare chart, the two registered champions and the dashboard (Ben, 2026-12-20)
 - [x] The site sync copies the three pages (site PR 7, merged 2026-12-20)
 - [x] Say plainly that no model was tuned, in the intro, Results and the Databricks section (Ben, 2026-12-20)
-- [ ] This file sits in the um-hr bucket, which the site labels "Public parallel". Keep it there, or move it
+- [x] This file sits in the um-hr bucket, which the site labels "Public parallel": keep it there (Ben, 2026-12-20)
 - [ ] Optional: the build's report page or the model report's tables as images
 
 ### Earlier plans not built
